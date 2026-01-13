@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Guides | Virtual Court | Judicial Service of Ghana</title>
+    <meta name="description" content="Technical requirements and guides for virtual court sessions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { judicial: { navy: '#1e3a5f', gold: '#d4af37', light: '#f8fafc', slate: '#334155' } }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mini {
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white">
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-judicial-navy rounded-full flex items-center justify-center">
+                    <i class="fas fa-balance-scale text-judicial-gold text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-black text-lg text-judicial-navy uppercase">Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-widest text-judicial-gold uppercase">Republic of Ghana</p>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative hero-mini bg-judicial-navy flex items-center">
+        <div class="container mx-auto px-6 relative z-20">
+            <nav class="flex mb-4 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-judicial-gold">Home</a><span class="mx-2">/</span>
+                <a href="video-conference.html" class="hover:text-judicial-gold">Virtual Court</a><span
+                    class="mx-2">/</span>
+                <span class="text-judicial-gold">Technical Guides</span>
+            </nav>
+            <h1 class="font-serif text-4xl font-black text-white">Technical <span
+                    class="text-judicial-gold">Guides</span></h1>
+            <p class="text-gray-300 mt-4 max-w-xl text-sm">Everything you need to know for a smooth virtual court
+                experience.</p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- System Requirements -->
+            <div class="mb-16">
+                <h2 class="font-serif text-2xl font-black text-judicial-navy mb-8 flex items-center gap-3">
+                    <i class="fas fa-laptop text-judicial-gold"></i> System Requirements
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-judicial-light p-6 rounded-xl">
+                        <h3 class="font-bold text-judicial-navy mb-4">Hardware</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-check text-green-500 mt-1"></i>Computer/Laptop (Windows 10+, macOS
+                                10.14+)</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>HD Webcam
+                                (720p minimum)</li>
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-check text-green-500 mt-1"></i>Microphone with noise cancellation</li>
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-check text-green-500 mt-1"></i>Headphones/Earphones (recommended)</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i>4GB RAM
+                                minimum</li>
+                        </ul>
+                    </div>
+                    <div class="bg-judicial-light p-6 rounded-xl">
+                        <h3 class="font-bold text-judicial-navy mb-4">Internet Connection</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-wifi text-judicial-gold mt-1"></i>Minimum: 5 Mbps download/upload</li>
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-wifi text-judicial-gold mt-1"></i>Recommended: 10+ Mbps</li>
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-ethernet text-judicial-gold mt-1"></i>Wired connection preferred</li>
+                            <li class="flex items-start gap-2"><i
+                                    class="fas fa-signal text-judicial-gold mt-1"></i>Stable connection (low latency)
+                            </li>
+                        </ul>
+                        <a href="https://fast.com" target="_blank"
+                            class="mt-4 inline-block text-judicial-gold text-sm font-bold"><i
+                                class="fas fa-external-link-alt mr-1"></i>Test Your Speed</a>
+                    </div>
+                    <div class="bg-judicial-light p-6 rounded-xl">
+                        <h3 class="font-bold text-judicial-navy mb-4">Software</h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2"><i class="fas fa-globe text-blue-500 mt-1"></i>Chrome,
+                                Firefox, Edge, or Safari</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-video text-blue-500 mt-1"></i>Zoom
+                                Client (latest version)</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-file-pdf text-red-500 mt-1"></i>PDF
+                                Reader (for documents)</li>
+                        </ul>
+                        <a href="#"
+                            class="mt-4 inline-block bg-judicial-navy text-white px-4 py-2 rounded-lg text-xs font-bold"><i
+                                class="fas fa-download mr-1"></i>Download Zoom</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step by Step Guide -->
+            <div class="mb-16">
+                <h2 class="font-serif text-2xl font-black text-judicial-navy mb-8 flex items-center gap-3">
+                    <i class="fas fa-list-ol text-judicial-gold"></i> Step-by-Step Guide
+                </h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex gap-6">
+                        <div
+                            class="w-10 h-10 bg-judicial-gold text-judicial-navy rounded-full flex items-center justify-center font-black flex-shrink-0">
+                            1</div>
+                        <div>
+                            <h3 class="font-bold text-judicial-navy mb-2">Receive Your Invitation</h3>
+                            <p class="text-sm text-gray-600">Upon approval, you'll receive an email with your unique
+                                meeting link, ID, and passcode. Keep this information secure.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex gap-6">
+                        <div
+                            class="w-10 h-10 bg-judicial-gold text-judicial-navy rounded-full flex items-center justify-center font-black flex-shrink-0">
+                            2</div>
+                        <div>
+                            <h3 class="font-bold text-judicial-navy mb-2">Test Your Equipment</h3>
+                            <p class="text-sm text-gray-600">At least 24 hours before, test your camera, microphone, and
+                                internet connection. Use Zoom's test meeting feature.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex gap-6">
+                        <div
+                            class="w-10 h-10 bg-judicial-gold text-judicial-navy rounded-full flex items-center justify-center font-black flex-shrink-0">
+                            3</div>
+                        <div>
+                            <h3 class="font-bold text-judicial-navy mb-2">Prepare Your Environment</h3>
+                            <p class="text-sm text-gray-600">Choose a quiet, private room. Use a neutral background.
+                                Ensure good lighting on your face.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex gap-6">
+                        <div
+                            class="w-10 h-10 bg-judicial-gold text-judicial-navy rounded-full flex items-center justify-center font-black flex-shrink-0">
+                            4</div>
+                        <div>
+                            <h3 class="font-bold text-judicial-navy mb-2">Join 15 Minutes Early</h3>
+                            <p class="text-sm text-gray-600">Log in early to resolve any technical issues. You'll be
+                                admitted to a waiting room before the session begins.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex gap-6">
+                        <div
+                            class="w-10 h-10 bg-judicial-gold text-judicial-navy rounded-full flex items-center justify-center font-black flex-shrink-0">
+                            5</div>
+                        <div>
+                            <h3 class="font-bold text-judicial-navy mb-2">Follow Court Decorum</h3>
+                            <p class="text-sm text-gray-600">Dress formally. Mute when not speaking. Address the judge
+                                as you would in person. Stand when instructed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="bg-judicial-navy rounded-2xl p-8 text-white">
+                <h2 class="font-serif text-2xl font-black mb-6 flex items-center gap-3">
+                    <i class="fas fa-tools text-judicial-gold"></i> Troubleshooting
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-judicial-gold mb-2">Audio Issues</h4>
+                        <ul class="text-sm space-y-1 text-gray-300">
+                            <li>• Check microphone permissions in browser/app</li>
+                            <li>• Ensure correct input device is selected</li>
+                            <li>• Use headphones to prevent echo</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-judicial-gold mb-2">Video Issues</h4>
+                        <ul class="text-sm space-y-1 text-gray-300">
+                            <li>• Check camera permissions</li>
+                            <li>• Close other apps using the camera</li>
+                            <li>• Improve lighting in your room</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-judicial-gold mb-2">Connection Problems</h4>
+                        <ul class="text-sm space-y-1 text-gray-300">
+                            <li>• Switch to wired connection</li>
+                            <li>• Close bandwidth-heavy applications</li>
+                            <li>• Move closer to your router</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-judicial-gold mb-2">Emergency Contact</h4>
+                        <p class="text-sm text-gray-300">If you face issues during the hearing:<br><strong
+                                class="text-white">0800-100-700</strong> (Technical Support)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-judicial-navy text-white py-8 border-t-4 border-judicial-gold">
+        <div class="container mx-auto px-6 text-center">
+            <a href="video-conference.html" class="text-judicial-gold font-bold text-sm"><i
+                    class="fas fa-arrow-left mr-2"></i>Back to Virtual Court</a>
+            <p class="text-gray-500 text-xs mt-4">&copy; 2026 Judicial Service of Ghana</p>
+        </div>
+    </footer>
+</body>
+
+</html>

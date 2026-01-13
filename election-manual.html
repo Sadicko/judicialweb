@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Manual | Judicial Service of Ghana</title>
+    <meta name="description" content="Election Adjudication Manual for Judicial Officers in Ghana.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <script>tailwind.config = { theme: { extend: { colors: { judicial: { navy: '#1e3a5f', gold: '#d4af37', light: '#f8fafc' } }, fontFamily: { sans: ['Inter'], serif: ['Playfair Display'] } } } }</script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px)
+        }
+
+        .hero-mini {
+            height: 350px
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100%;
+            width: 500px;
+            background: white;
+            border-top: 4px solid #d4af37;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 24px
+        }
+
+        .group:hover .mega-menu {
+            display: grid
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white">
+    <!-- Top Bar -->
+    <div class="bg-judicial-navy py-2 text-white hidden md:block">
+        <div class="container mx-auto px-6 flex justify-between text-[10px] font-bold uppercase tracking-wider">
+            <div class="flex gap-6"><span><i class="fas fa-gavel text-judicial-gold mr-1"></i> ADR Week: March
+                    15-19</span><span><i class="fas fa-phone text-judicial-gold mr-1"></i> 0800-100-700</span></div>
+            <div class="flex gap-6"><a href="e-justice-portal.html" class="hover:text-judicial-gold">E-Justice
+                    Login</a><a href="rti-manual.html" class="hover:text-judicial-gold">RTI Portal</a></div>
+        </div>
+    </div>
+    <!-- News Ticker -->
+    <a href="news.html" class="block bg-judicial-gold/10 py-2 border-b border-judicial-gold/20">
+        <div class="container mx-auto px-6 flex items-center gap-4"><span
+                class="bg-judicial-gold text-judicial-navy px-3 py-1 text-[10px] font-black uppercase rounded">Latest</span><span
+                class="text-xs text-judicial-navy">E-JUSTICE PORTAL NOW AVAILABLE IN ALL 16 REGIONS</span></div>
+    </a>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-judicial-navy rounded-full flex items-center justify-center"><i
+                        class="fas fa-balance-scale text-judicial-gold text-2xl"></i></div>
+                <div>
+                    <h1 class="font-serif font-black text-xl text-judicial-navy uppercase">Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-judicial-gold uppercase">Republic of Ghana</p>
+                </div>
+            </a>
+            <div class="hidden xl:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest">
+                <a href="index.html" class="py-4 hover:text-judicial-gold">HOME</a>
+                <div class="group relative py-4"><button class="flex items-center gap-1 hover:text-judicial-gold">LAW
+                        COURTS <i class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div
+                        class="absolute hidden group-hover:block bg-white shadow-2xl w-56 border-t-4 border-judicial-gold rounded-b-lg p-2">
+                        <a href="supreme-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 hover:text-judicial-gold"><i
+                                class="fas fa-landmark text-judicial-gold mr-2"></i>SUPREME COURT</a><a
+                            href="court-of-appeal.html"
+                            class="block px-4 py-3 hover:bg-gray-50 hover:text-judicial-gold border-t"><i
+                                class="fas fa-university text-judicial-gold mr-2"></i>COURT OF APPEAL</a><a
+                            href="high-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 hover:text-judicial-gold border-t"><i
+                                class="fas fa-building text-judicial-gold mr-2"></i>HIGH COURT</a><a
+                            href="circuit-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 hover:text-judicial-gold border-t"><i
+                                class="fas fa-balance-scale text-judicial-gold mr-2"></i>CIRCUIT COURT</a><a
+                            href="district-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 hover:text-judicial-gold border-t"><i
+                                class="fas fa-gavel text-judicial-gold mr-2"></i>DISTRICT COURT</a></div>
+                </div>
+                <div class="group relative py-4"><button
+                        class="flex items-center gap-1 hover:text-judicial-gold">E-SERVICES <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 pb-2 border-b">ONLINE SERVICES</h4><a
+                                href="e-forms.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-file-alt text-judicial-gold mr-2"></i>E-FORMS</a><a
+                                href="e-judgment.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-gavel text-judicial-gold mr-2"></i>E-JUDGMENT</a><a
+                                href="e-justice-portal.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-laptop text-judicial-gold mr-2"></i>E-JUSTICE PORTAL</a><a
+                                href="video-conference.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-video text-judicial-gold mr-2"></i>VIDEO CONFERENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 pb-2 border-b">SUPPORT</h4><a
+                                href="practice-directions.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-book text-judicial-gold mr-2"></i>PRACTICE DIRECTIONS</a><a
+                                href="lodge-complaint.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-exclamation-circle text-judicial-gold mr-2"></i>LODGE A
+                                COMPLAINT</a><a href="faq.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-question-circle text-judicial-gold mr-2"></i>F.A.Q</a><a
+                                href="support-center.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-headset text-judicial-gold mr-2"></i>SUPPORT CENTER</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative py-4 border-b-2 border-judicial-gold"><button
+                        class="flex items-center gap-1 text-judicial-gold">EXPLORE <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 pb-2 border-b">LEGAL RESOURCES</h4><a
+                                href="constitution.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">CONSTITUTION OF GHANA</a><a
+                                href="rti-manual.html" class="block py-2 text-gray-600 hover:text-judicial-gold">RTI
+                                MANUAL</a><a href="code-of-conduct.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">CODE OF CONDUCT</a><a
+                                href="election-manual.html" class="block py-2 text-judicial-gold">ELECTION MANUAL</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 pb-2 border-b">COURT INFORMATION</h4><a
+                                href="adr.html" class="block py-2 text-gray-600 hover:text-judicial-gold">ADR
+                                (MEDIATION)</a><a href="court-codes.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">REGIONAL COURT CODES</a><a
+                                href="coverage-area.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">COVERAGE AREA OF COURTS</a><a
+                                href="court-emails.html" class="block py-2 text-gray-600 hover:text-judicial-gold">COURT
+                                EMAIL ADDRESSES</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="py-4 hover:text-judicial-gold">NEWS</a>
+                <a href="contact.html" class="py-4 hover:text-judicial-gold">CONTACT</a>
+                <a href="e-justice-portal.html"
+                    class="bg-judicial-navy text-white px-5 py-2.5 rounded-md hover:bg-judicial-gold">E-JUSTICE
+                    PORTAL</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero -->
+    <section class="relative hero-mini bg-judicial-navy">
+        <div class="absolute inset-0 bg-gradient-to-b from-judicial-navy/80 to-judicial-navy z-10"></div>
+        <div class="container mx-auto px-6 h-full flex flex-col justify-center relative z-20">
+            <nav class="flex mb-4 text-[10px] font-bold uppercase text-gray-400"><a href="index.html"
+                    class="hover:text-judicial-gold">Home</a><span class="mx-2">/</span><span
+                    class="text-judicial-gold">Election Manual</span></nav><span
+                class="inline-flex items-center gap-2 bg-judicial-gold text-judicial-navy px-4 py-1 font-black text-[10px] uppercase mb-4 rounded-full w-fit"><i
+                    class="fas fa-vote-yea"></i> Legal Resources</span>
+            <h1 class="font-serif text-5xl font-black text-white">Election Manual</h1>
+            <p class="text-lg text-gray-300 mt-4 max-w-2xl">Election Adjudication Manual for Judicial Officers of Ghana.
+            </p>
+        </div>
+    </section>
+    <!-- Content -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="font-serif text-3xl font-black text-judicial-navy mb-8">Election Dispute Adjudication</h2>
+            <div class="prose prose-lg text-gray-600 space-y-6">
+                <p>The Election Manual provides comprehensive guidance to judicial officers on the adjudication of
+                    election petitions and related disputes in Ghana. It ensures consistent and timely resolution of
+                    electoral matters.</p>
+                <h3 class="font-black text-judicial-navy text-xl mt-10">Jurisdiction</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Presidential Elections:</strong> Supreme Court</li>
+                    <li><strong>Parliamentary Elections:</strong> High Court</li>
+                    <li><strong>Local Government Elections:</strong> High Court</li>
+                </ul>
+                <h3 class="font-black text-judicial-navy text-xl mt-10">Key Timelines</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Petition must be filed within 21 days of gazette publication</li>
+                    <li>Presidential petition: Hearing within 42 days of filing</li>
+                    <li>Parliamentary petition: Determination within 6 months</li>
+                </ul>
+                <h3 class="font-black text-judicial-navy text-xl mt-10">Grounds for Petition</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li>Non-compliance with election laws</li>
+                    <li>Electoral malpractice or fraud</li>
+                    <li>Voter bribery or intimidation</li>
+                    <li>Ineligibility of candidate</li>
+                </ul>
+                <div class="mt-12 p-8 bg-judicial-light rounded-2xl">
+                    <h4 class="font-black text-judicial-navy mb-4">Download Manual</h4><a href="#"
+                        class="inline-flex items-center gap-2 bg-judicial-navy text-white px-6 py-3 rounded-xl font-bold hover:bg-judicial-gold"><i
+                            class="fas fa-download"></i> Download PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-judicial-navy text-white pt-16 pb-8 border-t-8 border-judicial-gold">
+        <div class="container mx-auto px-6 text-center text-[9px] uppercase tracking-[0.3em] text-gray-500">&copy; 2026
+            Judicial Service of Ghana</div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Court Booking Portal | Judicial Service of Ghana</title>
+    <meta name="description" content="Schedule virtual court hearings with the Judicial Service of Ghana.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { judicial: { navy: '#1e3a5f', gold: '#d4af37', light: '#f8fafc', slate: '#334155' } }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mini {
+            height: 300px;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white">
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-judicial-navy rounded-full flex items-center justify-center">
+                    <i class="fas fa-balance-scale text-judicial-gold text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-black text-lg text-judicial-navy uppercase">Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-widest text-judicial-gold uppercase">Republic of Ghana</p>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative hero-mini bg-judicial-navy flex items-center">
+        <div class="container mx-auto px-6 relative z-20">
+            <nav class="flex mb-4 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-judicial-gold">Home</a><span class="mx-2">/</span>
+                <a href="video-conference.html" class="hover:text-judicial-gold">Virtual Court</a><span
+                    class="mx-2">/</span>
+                <span class="text-judicial-gold">Booking Portal</span>
+            </nav>
+            <h1 class="font-serif text-4xl font-black text-white">Virtual Hearing <span
+                    class="text-judicial-gold">Booking Portal</span></h1>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-green-50 p-6 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div><span
+                            class="text-xs font-bold text-green-600 uppercase">System</span>
+                    </div>
+                    <div class="text-xl font-black text-green-700">Online</div>
+                </div>
+                <div class="bg-judicial-light p-6 rounded-xl">
+                    <div class="text-xs font-bold text-gray-400 uppercase mb-2">Today's Hearings</div>
+                    <div class="text-xl font-black text-judicial-navy">24</div>
+                </div>
+                <div class="bg-judicial-light p-6 rounded-xl">
+                    <div class="text-xs font-bold text-gray-400 uppercase mb-2">Available Slots</div>
+                    <div class="text-xl font-black text-judicial-navy">12</div>
+                </div>
+                <div class="bg-judicial-light p-6 rounded-xl">
+                    <div class="text-xs font-bold text-gray-400 uppercase mb-2">Avg. Wait</div>
+                    <div class="text-xl font-black text-judicial-navy">2-3 Days</div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                    <h2 class="font-serif text-2xl font-black text-judicial-navy mb-6">Request Virtual Hearing Slot</h2>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Case Number
+                                    *</label><input type="text"
+                                    class="w-full border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-judicial-gold outline-none"
+                                    placeholder="J1/02/2026"></div>
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Court
+                                    *</label><select class="w-full border rounded-xl px-4 py-3 text-sm">
+                                    <option>Supreme Court</option>
+                                    <option>Court of Appeal</option>
+                                    <option>High Court</option>
+                                </select></div>
+                            <div class="md:col-span-2"><label
+                                    class="text-xs font-bold text-judicial-navy uppercase block mb-2">Case Title
+                                    *</label><input type="text" class="w-full border rounded-xl px-4 py-3 text-sm"
+                                    placeholder="Republic vs. John Doe"></div>
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Full Name
+                                    *</label><input type="text" class="w-full border rounded-xl px-4 py-3 text-sm"
+                                    placeholder="Kofi Mensah"></div>
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Email
+                                    *</label><input type="email" class="w-full border rounded-xl px-4 py-3 text-sm"
+                                    placeholder="email@example.com"></div>
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Phone
+                                    *</label><input type="tel" class="w-full border rounded-xl px-4 py-3 text-sm"
+                                    placeholder="+233 24 123 4567"></div>
+                            <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Preferred Date
+                                    *</label><input type="date" class="w-full border rounded-xl px-4 py-3 text-sm">
+                            </div>
+                        </div>
+                        <div><label class="text-xs font-bold text-judicial-navy uppercase block mb-2">Reason for
+                                Request</label><textarea rows="3" class="w-full border rounded-xl px-4 py-3 text-sm"
+                                placeholder="Justification..."></textarea></div>
+                        <button
+                            class="w-full bg-judicial-navy text-white font-bold py-4 rounded-xl hover:bg-judicial-gold hover:text-judicial-navy transition text-sm uppercase"><i
+                                class="fas fa-paper-plane mr-2"></i>Submit Request</button>
+                    </form>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-judicial-navy rounded-2xl p-6 text-white">
+                        <h3 class="font-bold text-lg mb-4">Before You Book</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex gap-2"><i class="fas fa-check text-judicial-gold"></i>Stable internet (5+
+                                Mbps)</li>
+                            <li class="flex gap-2"><i class="fas fa-check text-judicial-gold"></i>Test camera/microphone
+                            </li>
+                            <li class="flex gap-2"><i class="fas fa-check text-judicial-gold"></i>Submit 48hrs in
+                                advance</li>
+                        </ul>
+                        <a href="technical-guides.html"
+                            class="mt-4 block bg-judicial-gold text-judicial-navy font-bold px-4 py-2 rounded-lg text-center text-xs uppercase">Technical
+                            Guide</a>
+                    </div>
+                    <div class="bg-amber-50 rounded-xl p-6 border border-amber-100">
+                        <h4 class="font-bold text-amber-800 text-sm mb-2"><i
+                                class="fas fa-exclamation-triangle mr-2"></i>Notice</h4>
+                        <p class="text-sm text-amber-700">Approval subject to judicial discretion. Response within 2-3
+                            business days.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border shadow-sm">
+                        <h4 class="font-bold text-judicial-navy text-sm mb-2">Support</h4>
+                        <p class="text-sm text-gray-500"><i
+                                class="fas fa-phone text-judicial-gold mr-2"></i>0800-100-700</p>
+                        <p class="text-sm text-gray-500"><i
+                                class="fas fa-envelope text-judicial-gold mr-2"></i>virtualcourt@jsg.gov.gh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-judicial-navy text-white py-8 border-t-4 border-judicial-gold">
+        <div class="container mx-auto px-6 text-center">
+            <a href="video-conference.html" class="text-judicial-gold font-bold text-sm"><i
+                    class="fas fa-arrow-left mr-2"></i>Back to Virtual Court</a>
+            <p class="text-gray-500 text-xs mt-4">&copy; 2026 Judicial Service of Ghana</p>
+        </div>
+    </footer>
+</body>
+
+</html>

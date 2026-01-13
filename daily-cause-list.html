@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Cause List | Judicial Service of Ghana</title>
+    <meta name="description"
+        content="View daily cause lists for all courts in Ghana - Supreme Court, Court of Appeal, High Court, Circuit Court, and District Court.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { judicial: { navy: '#1e3a5f', gold: '#d4af37', light: '#f8fafc', slate: '#334155' } }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] } } }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mini {
+            height: 280px;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white">
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-judicial-navy rounded-full flex items-center justify-center">
+                    <i class="fas fa-balance-scale text-judicial-gold text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-black text-lg text-judicial-navy uppercase">Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-widest text-judicial-gold uppercase">Republic of Ghana</p>
+                </div>
+            </a>
+            <div
+                class="hidden md:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest text-judicial-navy">
+                <a href="index.html" class="hover:text-judicial-gold">Home</a>
+                <a href="e-justice-portal.html"
+                    class="bg-judicial-navy text-white px-4 py-2 rounded-md hover:bg-judicial-gold transition">E-Justice
+                    Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative hero-mini bg-judicial-navy flex items-center">
+        <div class="container mx-auto px-6 relative z-20">
+            <h1 class="font-serif text-4xl font-black text-white">Daily <span class="text-judicial-gold">Cause
+                    List</span></h1>
+            <p class="text-gray-300 mt-4 max-w-xl text-sm">Cases scheduled for hearing across all courts in Ghana.</p>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Filters -->
+            <div class="bg-judicial-light p-6 rounded-xl mb-8 flex flex-wrap gap-4 items-center">
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs font-bold text-judicial-navy uppercase mb-2 block">Court Type</label>
+                    <select id="courtFilter" class="w-full border rounded-lg px-4 py-2 text-sm"
+                        onchange="filterCases()">
+                        <option value="all">All Courts</option>
+                        <option value="supreme">Supreme Court</option>
+                        <option value="appeal">Court of Appeal</option>
+                        <option value="high">High Court</option>
+                        <option value="circuit">Circuit Court</option>
+                        <option value="district">District Court</option>
+                    </select>
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs font-bold text-judicial-navy uppercase mb-2 block">Date</label>
+                    <input type="date" id="dateFilter" class="w-full border rounded-lg px-4 py-2 text-sm"
+                        onchange="filterCases()">
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs font-bold text-judicial-navy uppercase mb-2 block">Region</label>
+                    <select class="w-full border rounded-lg px-4 py-2 text-sm">
+                        <option>All Regions</option>
+                        <option>Greater Accra</option>
+                        <option>Ashanti</option>
+                        <option>Western</option>
+                        <option>Central</option>
+                        <option>Northern</option>
+                    </select>
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs font-bold text-judicial-navy uppercase mb-2 block">Search Case</label>
+                    <input type="text" class="w-full border rounded-lg px-4 py-2 text-sm"
+                        placeholder="Case number or party name...">
+                </div>
+            </div>
+
+            <!-- Supreme Court -->
+            <div class="mb-10 court-section" data-court="supreme">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center"><i
+                            class="fas fa-landmark"></i></div>
+                    <h2 class="font-serif text-xl font-black text-judicial-navy">Supreme Court</h2>
+                    <span class="bg-judicial-gold text-judicial-navy text-xs font-bold px-3 py-1 rounded-full">3
+                        Cases</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-judicial-navy text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Case No.</th>
+                                <th class="px-4 py-3">Parties</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Time</th>
+                                <th class="px-4 py-3">Courtroom</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">J1/02/2026</td>
+                                <td class="px-4 py-3">Republic vs. Electoral Commission</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-bold">Judgment</span>
+                                </td>
+                                <td class="px-4 py-3">09:30 AM</td>
+                                <td class="px-4 py-3">Court 1</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">J4/05/2025</td>
+                                <td class="px-4 py-3">John Doe vs. Kwasi Appiah</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">10:00 AM</td>
+                                <td class="px-4 py-3">Court 1</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">J3/12/2024</td>
+                                <td class="px-4 py-3">Mining Corp vs. EPA</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-amber-100 text-amber-600 px-2 py-1 rounded text-xs font-bold">Adjourned</span>
+                                </td>
+                                <td class="px-4 py-3">11:30 AM</td>
+                                <td class="px-4 py-3">Court 2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Court of Appeal -->
+            <div class="mb-10 court-section" data-court="appeal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center"><i
+                            class="fas fa-university"></i></div>
+                    <h2 class="font-serif text-xl font-black text-judicial-navy">Court of Appeal</h2>
+                    <span class="bg-judicial-gold text-judicial-navy text-xs font-bold px-3 py-1 rounded-full">5
+                        Cases</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-judicial-navy text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Case No.</th>
+                                <th class="px-4 py-3">Parties</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Time</th>
+                                <th class="px-4 py-3">Courtroom</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">H1/08/2025</td>
+                                <td class="px-4 py-3">Addo Holdings vs. GRA</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">09:00 AM</td>
+                                <td class="px-4 py-3">Appeal Court 1</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">H2/15/2025</td>
+                                <td class="px-4 py-3">State vs. Mensah Enterprises</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-bold">Ruling</span>
+                                </td>
+                                <td class="px-4 py-3">10:30 AM</td>
+                                <td class="px-4 py-3">Appeal Court 2</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">H3/22/2025</td>
+                                <td class="px-4 py-3">Akosua Dufie vs. Ministry of Lands</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">11:00 AM</td>
+                                <td class="px-4 py-3">Appeal Court 1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- High Court -->
+            <div class="mb-10 court-section" data-court="high">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center"><i
+                            class="fas fa-building"></i></div>
+                    <h2 class="font-serif text-xl font-black text-judicial-navy">High Court - Greater Accra</h2>
+                    <span class="bg-judicial-gold text-judicial-navy text-xs font-bold px-3 py-1 rounded-full">8
+                        Cases</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-judicial-navy text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Case No.</th>
+                                <th class="px-4 py-3">Parties</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Time</th>
+                                <th class="px-4 py-3">Courtroom</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">GM/23/2026</td>
+                                <td class="px-4 py-3">Osei Brothers vs. Construction Ltd</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">09:00 AM</td>
+                                <td class="px-4 py-3">Court 5</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">GM/45/2026</td>
+                                <td class="px-4 py-3">State vs. Kofi Mensah</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-purple-100 text-purple-600 px-2 py-1 rounded text-xs font-bold">Criminal</span>
+                                </td>
+                                <td class="px-4 py-3">10:00 AM</td>
+                                <td class="px-4 py-3">Court 3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Circuit Court -->
+            <div class="mb-10 court-section" data-court="circuit">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-balance-scale"></i></div>
+                    <h2 class="font-serif text-xl font-black text-judicial-navy">Circuit Court - Accra</h2>
+                    <span class="bg-judicial-gold text-judicial-navy text-xs font-bold px-3 py-1 rounded-full">12
+                        Cases</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-judicial-navy text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Case No.</th>
+                                <th class="px-4 py-3">Parties</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Time</th>
+                                <th class="px-4 py-3">Courtroom</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">CC/102/2026</td>
+                                <td class="px-4 py-3">Ama Serwaa vs. John Kwarteng</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">08:30 AM</td>
+                                <td class="px-4 py-3">Circuit 1</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">CC/145/2026</td>
+                                <td class="px-4 py-3">State vs. Kwame Asante</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">Sentencing</span>
+                                </td>
+                                <td class="px-4 py-3">09:30 AM</td>
+                                <td class="px-4 py-3">Circuit 2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- District Court -->
+            <div class="mb-10 court-section" data-court="district">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-gavel"></i></div>
+                    <h2 class="font-serif text-xl font-black text-judicial-navy">District Court - Tema</h2>
+                    <span class="bg-judicial-gold text-judicial-navy text-xs font-bold px-3 py-1 rounded-full">15
+                        Cases</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-judicial-navy text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Case No.</th>
+                                <th class="px-4 py-3">Parties</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Time</th>
+                                <th class="px-4 py-3">Courtroom</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">DC/201/2026</td>
+                                <td class="px-4 py-3">Landlord Disputes - Tema Community 5</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs font-bold">Hearing</span>
+                                </td>
+                                <td class="px-4 py-3">08:00 AM</td>
+                                <td class="px-4 py-3">District 1</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-bold text-judicial-navy">DC/215/2026</td>
+                                <td class="px-4 py-3">Small Claims - Retail Store vs. Supplier</td>
+                                <td class="px-4 py-3"><span
+                                        class="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-bold">Settlement</span>
+                                </td>
+                                <td class="px-4 py-3">09:00 AM</td>
+                                <td class="px-4 py-3">District 2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="#"
+                    class="bg-judicial-navy text-white font-bold px-8 py-3 rounded-xl hover:bg-judicial-gold hover:text-judicial-navy transition text-sm"><i
+                        class="fas fa-download mr-2"></i>Download Full Cause List (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-judicial-navy text-white py-8 border-t-4 border-judicial-gold">
+        <div class="container mx-auto px-6 text-center">
+            <a href="index.html" class="text-judicial-gold font-bold text-sm"><i class="fas fa-arrow-left mr-2"></i>Back
+                to Home</a>
+            <p class="text-gray-500 text-xs mt-4">&copy; 2026 Judicial Service of Ghana</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('dateFilter').valueAsDate = new Date();
+
+        function filterCases() {
+            const courtType = document.getElementById('courtFilter').value;
+            const sections = document.querySelectorAll('.court-section');
+            sections.forEach(section => {
+                if (courtType === 'all' || section.dataset.court === courtType) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

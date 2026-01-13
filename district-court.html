@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Court | Judicial Service of Ghana</title>
+    <meta name="description"
+        content="The District Court of Ghana - Court of first instance for minor criminal and civil matters.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { judicial: { navy: '#1e3a5f', navyLight: '#2c5282', gold: '#d4af37', goldLight: '#f1d279', light: '#f8fafc', slate: '#334155' } },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-section {
+            height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 400px;
+            }
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100%;
+            width: 800px;
+            background: white;
+            border-top: 4px solid #d4af37;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+        }
+
+        .group:hover .mega-menu {
+            display: grid;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white">
+
+    <!-- Top Bar -->
+    <div class="bg-judicial-navy py-2 text-white hidden md:block border-b border-white/10">
+        <div
+            class="container mx-auto px-6 flex justify-between items-center text-[10px] font-bold uppercase tracking-wider">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i class="fas fa-gavel text-judicial-gold"></i> ADR Week: March
+                    15-19</span>
+                <span class="flex items-center gap-2"><i class="fas fa-phone text-judicial-gold"></i> Toll-Free:
+                    0800-100-700</span>
+            </div>
+            <div class="flex gap-6 items-center">
+                <a href="events.html" class="hover:text-judicial-gold text-judicial-gold">Events</a>
+                <a href="lodge-complaint.html" class="hover:text-judicial-gold">Complaints</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Ticker -->
+    <a href="news.html"
+        class="block bg-judicial-gold/10 py-2 overflow-hidden border-b border-judicial-gold/20 hover:bg-judicial-gold/20 transition-colors cursor-pointer">
+        <div class="container mx-auto px-6 flex items-center gap-4">
+            <span
+                class="bg-judicial-gold text-judicial-navy px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded flex-shrink-0">Latest</span>
+            <div class="overflow-hidden flex-1">
+                <div class="news-ticker whitespace-nowrap animate-marquee">
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>E-JUSTICE PORTAL NOW AVAILABLE
+                        IN ALL 16 REGIONS</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>ADR WEEK 2026: EMBRACE
+                        MEDIATION FOR SWIFT JUSTICE</span>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-judicial-navy rounded-full flex items-center justify-center p-2">
+                    <i class="fas fa-balance-scale text-judicial-gold text-2xl"></i>
+                </div>
+                <div>
+                    <h1
+                        class="font-serif font-black text-xl text-judicial-navy tracking-tighter uppercase leading-none">
+                        Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-judicial-gold uppercase mt-1">Republic of Ghana
+                    </p>
+                </div>
+            </a>
+            <div
+                class="hidden xl:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest text-judicial-navy">
+                <a href="index.html" class="py-4 border-b-2 border-transparent hover:text-judicial-gold">HOME</a>
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold">ABOUT US <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">HISTORY</h4>
+                            <a href="history-pre-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">BEFORE INDEPENDENCE</a>
+                            <a href="history-post-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">AFTER INDEPENDENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">LEADERSHIP</h4>
+                            <a href="chief-justice-profile.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">THE CHIEF JUSTICE</a>
+                            <a href="list-of-chief-justices.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">LIST OF CHIEF JUSTICES</a>
+                            <a href="judicial-secretaries.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL SECRETARIES</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">GOVERNANCE</h4>
+                            <a href="mission-statement.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">MISSION STATEMENT</a>
+                            <a href="judicial-council.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL COUNCIL</a>
+                            <a href="annual-reports.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">ANNUAL REPORT</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative py-4 border-b-2 border-judicial-gold">
+                    <button class="flex items-center gap-1 text-judicial-gold">LAW COURTS <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div
+                        class="absolute hidden group-hover:block bg-white shadow-2xl mt-0 w-56 border-t-4 border-judicial-gold rounded-b-lg p-2">
+                        <a href="supreme-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold"><i
+                                class="fas fa-landmark text-judicial-gold mr-2"></i>SUPREME COURT</a>
+                        <a href="court-of-appeal.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold border-t border-gray-100"><i
+                                class="fas fa-university text-judicial-gold mr-2"></i>COURT OF APPEAL</a>
+                        <a href="high-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold border-t border-gray-100"><i
+                                class="fas fa-building text-judicial-gold mr-2"></i>HIGH COURT</a>
+                        <a href="circuit-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold border-t border-gray-100"><i
+                                class="fas fa-balance-scale text-judicial-gold mr-2"></i>CIRCUIT COURT</a>
+                        <a href="district-court.html"
+                            class="block px-4 py-3 bg-gray-50 text-judicial-gold border-t border-gray-100"><i
+                                class="fas fa-gavel text-judicial-gold mr-2"></i>DISTRICT COURT</a>
+                    </div>
+                </div>
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold">E-SERVICES <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6" style="width: 500px;">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">ONLINE SERVICES
+                            </h4>
+                            <a href="e-forms.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-file-alt text-judicial-gold mr-2"></i>E-FORMS</a>
+                            <a href="e-judgment.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-gavel text-judicial-gold mr-2"></i>E-JUDGMENT</a>
+                            <a href="e-justice-portal.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-laptop text-judicial-gold mr-2"></i>E-JUSTICE PORTAL</a>
+                            <a href="video-conference.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-video text-judicial-gold mr-2"></i>VIDEO CONFERENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">SUPPORT</h4>
+                            <a href="practice-directions.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-book text-judicial-gold mr-2"></i>PRACTICE DIRECTIONS</a>
+                            <a href="lodge-complaint.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-exclamation-circle text-judicial-gold mr-2"></i>LODGE A COMPLAINT</a>
+                            <a href="faq.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-question-circle text-judicial-gold mr-2"></i>F.A.Q</a>
+                            <a href="support-center.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-headset text-judicial-gold mr-2"></i>SUPPORT CENTER</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="py-4 border-b-2 border-transparent hover:text-judicial-gold">NEWS</a>
+                <a href="contact.html" class="py-4 border-b-2 border-transparent hover:text-judicial-gold">CONTACT</a>
+                <a href="e-justice-portal.html"
+                    class="bg-judicial-navy text-white px-5 py-2.5 rounded-md hover:bg-judicial-gold shadow-lg">E-JUSTICE
+                    PORTAL</a>
+            </div>
+            <button onclick="toggleMenu()" class="xl:hidden text-2xl text-judicial-navy"><i
+                    class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative hero-section overflow-hidden bg-judicial-navy">
+        <div class="absolute inset-0 bg-gradient-to-r from-judicial-navy via-judicial-navy/60 to-transparent z-10">
+        </div>
+        <div class="absolute inset-0 bg-cover bg-center opacity-70"
+            style="background-image: url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=2070');">
+        </div>
+        <div class="container mx-auto px-6 h-full flex items-center relative z-20">
+            <div class="max-w-3xl">
+                <span
+                    class="inline-flex items-center gap-2 bg-judicial-gold text-judicial-navy px-4 py-1 font-black text-[10px] uppercase tracking-widest mb-6 rounded-full">
+                    <i class="fas fa-gavel"></i> Community Justice
+                </span>
+                <h2 class="font-serif text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">District Court
+                    <br><span class="text-judicial-gold">of Ghana.</span></h2>
+                <p
+                    class="text-lg md:text-xl text-gray-200 mb-8 font-medium italic border-l-4 border-judicial-gold pl-6">
+                    The court of first instance for the community, ensuring accessible and swift justice for minor
+                    criminal and civil matters.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h5 class="text-judicial-gold font-bold uppercase tracking-[0.3em] text-xs mb-4">About the District
+                        Court</h5>
+                    <h2 class="font-serif text-4xl md:text-5xl font-black text-judicial-navy leading-tight mb-8">
+                        Community-Level Justice.</h2>
+                    <div class="space-y-6 text-gray-600">
+                        <p>The District Court, also known as the Magistrate Court, is established under the Courts Act,
+                            1993 (Act 459). It serves as the court of first instance at the community level, handling
+                            minor criminal and civil matters.</p>
+                        <p>District Courts are presided over by Magistrates and are found in virtually every district in
+                            Ghana, making justice truly accessible to all citizens.</p>
+                        <p>The court emphasizes reconciliation and mediation, particularly in family and land disputes,
+                            promoting community harmony while upholding the rule of law.</p>
+                    </div>
+                </div>
+                <div class="bg-judicial-light p-12 rounded-[2rem]">
+                    <h4 class="font-black text-judicial-navy text-lg mb-8">Jurisdiction</h4>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-judicial-gold/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-gavel text-judicial-gold"></i></div>
+                            <div>
+                                <h5 class="font-bold text-judicial-navy mb-1">Minor Criminal Offenses</h5>
+                                <p class="text-sm text-gray-500">Summary offenses and less serious criminal matters.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-judicial-gold/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-coins text-judicial-gold"></i></div>
+                            <div>
+                                <h5 class="font-bold text-judicial-navy mb-1">Small Claims</h5>
+                                <p class="text-sm text-gray-500">Civil matters below specified monetary thresholds.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-judicial-gold/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-home text-judicial-gold"></i></div>
+                            <div>
+                                <h5 class="font-bold text-judicial-navy mb-1">Rent & Tenancy</h5>
+                                <p class="text-sm text-gray-500">Landlord-tenant disputes and rental matters.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-judicial-gold/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-handshake text-judicial-gold"></i></div>
+                            <div>
+                                <h5 class="font-bold text-judicial-navy mb-1">ADR Services</h5>
+                                <p class="text-sm text-gray-500">Mediation and reconciliation for community disputes.
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-judicial-navy text-white pt-24 pb-12 border-t-8 border-judicial-gold">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-16 mb-20">
+                <div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center"><i
+                                class="fas fa-balance-scale text-judicial-gold text-xl"></i></div>
+                        <div>
+                            <h6 class="font-serif font-bold text-sm uppercase">Judicial Service</h6>
+                            <p class="text-[9px] font-bold text-judicial-gold tracking-widest uppercase">Ghana</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">The Judiciary of Ghana is the third arm of
+                        Government.</p>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Judiciary Hub</h4>
+                    <ul class="space-y-4 text-gray-400 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="supreme-court.html" class="hover:text-judicial-gold">The Supreme Court</a></li>
+                        <li><a href="court-of-appeal.html" class="hover:text-judicial-gold">Court of Appeal</a></li>
+                        <li><a href="high-court.html" class="hover:text-judicial-gold">High Court</a></li>
+                        <li><a href="circuit-court.html" class="hover:text-judicial-gold">Circuit Court</a></li>
+                        <li><a href="district-court.html" class="hover:text-judicial-gold">District Court</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Citizen Portal</h4>
+                    <ul class="space-y-4 text-gray-400 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="e-justice-portal.html" class="hover:text-judicial-gold">E-Justice Portal</a></li>
+                        <li><a href="lodge-complaint.html" class="hover:text-judicial-gold">Public Complaints</a></li>
+                        <li><a href="e-forms.html" class="hover:text-judicial-gold">Forms & Downloads</a></li>
+                        <li><a href="support-center.html" class="hover:text-judicial-gold">Support Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Contact</h4>
+                    <div class="space-y-4 text-sm">
+                        <p class="text-gray-400 text-xs">Supreme Court Building, P.O. Box 119, Accra - Ghana</p>
+                        <p class="text-gray-400 text-xs">registrar@jsg.gov.gh</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-black uppercase tracking-[0.3em] text-gray-500">
+                <p>&copy; 2026 Judicial Service of Ghana. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-judicial-navy z-[100] transform translate-x-full transition-transform duration-300 flex flex-col p-10 xl:hidden">
+        <div class="flex justify-between items-center mb-16">
+            <h2 class="text-white font-serif font-bold text-2xl">Menu</h2>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col gap-8 text-2xl text-white font-serif">
+            <a href="index.html" class="hover:text-judicial-gold">Home</a>
+            <a href="district-court.html" class="text-judicial-gold">District Court</a>
+            <a href="e-justice-portal.html" class="hover:text-judicial-gold">E-Services</a>
+            <a href="news.html" class="hover:text-judicial-gold">News</a>
+            <a href="contact.html" class="hover:text-judicial-gold">Contact</a>
+        </nav>
+    </div>
+
+    <script>function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('translate-x-full'); }</script>
+</body>
+
+</html>

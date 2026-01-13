@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supreme Court | Judicial Service of Ghana</title>
+    <meta name="description" content="The Supreme Court of Ghana - The highest judicial body in the Republic of Ghana.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        judicial: {
+                            navy: '#1e3a5f',
+                            navyLight: '#2c5282',
+                            gold: '#d4af37',
+                            goldLight: '#f1d279',
+                            light: '#f8fafc',
+                            slate: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-section {
+            height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 400px;
+            }
+        }
+
+        .bg-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d4af37;
+            border-radius: 10px;
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100%;
+            width: 800px;
+            background: white;
+            border-top: 4px solid #d4af37;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+        }
+
+        .group:hover .mega-menu {
+            display: grid;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white custom-scrollbar">
+
+    <!-- Top Bar -->
+    <div class="bg-judicial-navy py-2 text-white hidden md:block border-b border-white/10">
+        <div
+            class="container mx-auto px-6 flex justify-between items-center text-[10px] font-bold uppercase tracking-wider">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i class="fas fa-gavel text-judicial-gold"></i> ADR Week: March
+                    15-19</span>
+                <span class="flex items-center gap-2"><i class="fas fa-phone text-judicial-gold"></i> Toll-Free:
+                    0800-100-700</span>
+            </div>
+            <div class="flex gap-6 items-center">
+                <a href="events.html" class="hover:text-judicial-gold text-judicial-gold">Events</a>
+                <a href="lodge-complaint.html" class="hover:text-judicial-gold">Complaints</a>
+                <div class="flex gap-3 ml-4 border-l border-white/20 pl-4">
+                    <i class="fab fa-facebook-f hover:text-judicial-gold cursor-pointer"></i>
+                    <i class="fab fa-twitter hover:text-judicial-gold cursor-pointer"></i>
+                    <i class="fab fa-youtube hover:text-judicial-gold cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Ticker -->
+    <a href="#"
+        class="block bg-judicial-gold/10 py-2 overflow-hidden border-b border-judicial-gold/20 hover:bg-judicial-gold/20 transition-colors cursor-pointer group/ticker">
+        <div class="container mx-auto px-6 flex items-center gap-4">
+            <span
+                class="bg-judicial-gold text-judicial-navy px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded flex-shrink-0 group-hover/ticker:scale-105 transition-transform">Latest</span>
+            <div class="overflow-hidden flex-1">
+                <div class="news-ticker whitespace-nowrap animate-marquee">
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>PROMOTING CIVIC & LEGAL
+                        LITERACY AMONG THE YOUTH</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>E-JUSTICE PORTAL NOW AVAILABLE
+                        IN ALL 16 REGIONS</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>ADR WEEK 2026: EMBRACE
+                        MEDIATION FOR SWIFT JUSTICE</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>VIDEO CONFERENCE FACILITY NOW
+                        OPERATIONAL</span>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-judicial-navy rounded-full flex items-center justify-center p-2">
+                    <i class="fas fa-balance-scale text-judicial-gold text-2xl"></i>
+                </div>
+                <div>
+                    <h1
+                        class="font-serif font-black text-xl text-judicial-navy tracking-tighter uppercase leading-none">
+                        Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-judicial-gold uppercase mt-1">Republic of Ghana
+                    </p>
+                </div>
+            </div>
+            <div
+                class="hidden xl:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest text-judicial-navy">
+                <a href="index.html"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold transition-colors">HOME</a>
+                <!-- About Us Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">ABOUT US <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">HISTORY</h4>
+                            <a href="history-pre-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">BEFORE
+                                INDEPENDENCE</a>
+                            <a href="history-post-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">AFTER INDEPENDENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">LEADERSHIP</h4>
+                            <a href="chief-justice-profile.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">THE CHIEF JUSTICE</a>
+                            <a href="list-of-chief-justices.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">LIST OF CHIEF
+                                JUSTICES</a>
+                            <a href="judicial-secretaries.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL
+                                SECRETARIES</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">GOVERNANCE</h4>
+                            <a href="mission-statement.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">MISSION STATEMENT</a>
+                            <a href="judicial-council.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL COUNCIL</a>
+                            <a href="annual-reports.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">ANNUAL REPORT</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Law Courts Dropdown -->
+                <div class="group relative py-4 border-b-2 border-judicial-gold">
+                    <button class="flex items-center gap-1 text-judicial-gold transition-colors">LAW
+                        COURTS <i class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div
+                        class="absolute hidden group-hover:block bg-white shadow-2xl mt-0 w-56 border-t-4 border-judicial-gold rounded-b-lg p-2">
+                        <a href="supreme-court.html"
+                            class="block px-4 py-3 bg-gray-50 text-judicial-gold transition-colors"><i
+                                class="fas fa-landmark text-judicial-gold mr-2"></i>SUPREME COURT</a>
+                        <a href="#"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-university text-judicial-gold mr-2"></i>COURT OF APPEAL</a>
+                        <a href="#"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-building text-judicial-gold mr-2"></i>HIGH COURT</a>
+                        <a href="#"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-balance-scale text-judicial-gold mr-2"></i>CIRCUIT COURT</a>
+                        <a href="#"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-gavel text-judicial-gold mr-2"></i>DISTRICT COURT</a>
+                    </div>
+                </div>
+                <!-- E-Services Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">E-SERVICES <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6" style="width: 500px;">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">ONLINE SERVICES
+                            </h4>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-file-alt text-judicial-gold mr-2"></i>E-FORMS</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-gavel text-judicial-gold mr-2"></i>E-JUDGMENT</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-laptop text-judicial-gold mr-2"></i>E-JUSTICE PORTAL</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-video text-judicial-gold mr-2"></i>VIDEO CONFERENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">SUPPORT</h4>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-book text-judicial-gold mr-2"></i>PRACTICE DIRECTIONS</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-exclamation-circle text-judicial-gold mr-2"></i>LODGE A COMPLAINT</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-question-circle text-judicial-gold mr-2"></i>F.A.Q</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-file-invoice text-judicial-gold mr-2"></i>REGISTRAR SUMMONS</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Explore Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">EXPLORE <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6" style="width: 500px;">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">LEGAL RESOURCES
+                            </h4>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-judicial-gold">CONSTITUTION OF
+                                GHANA</a>
+                            <a href="rti-manual.html" class="block py-2 text-gray-600 hover:text-judicial-gold">RTI
+                                MANUAL</a>
+                            <a href="code-of-conduct.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">CODE OF CONDUCT</a>
+                            <a href="election-manual.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">ELECTION MANUAL</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">COURT
+                                INFORMATION</h4>
+                            <a href="adr.html" class="block py-2 text-gray-600 hover:text-judicial-gold">ADR
+                                (MEDIATION)</a>
+                            <a href="court-codes.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">REGIONAL COURT
+                                CODES</a>
+                            <a href="coverage-area.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">COVERAGE AREA OF
+                                COURTS</a>
+                            <a href="court-emails.html" class="block py-2 text-gray-600 hover:text-judicial-gold">COURT
+                                EMAIL
+                                ADDRESSES</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold transition-colors">NEWS</a>
+                <a href="#"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold flex items-center gap-1 transition-colors"><i
+                        class="fas fa-video"></i> VIRTUAL COURT</a>
+                <a href="#"
+                    class="bg-judicial-navy text-white px-5 py-2.5 rounded-md hover:bg-judicial-gold transition-all shadow-lg">E-JUSTICE
+                    PORTAL</a>
+            </div>
+            <button onclick="toggleMenu()" class="xl:hidden text-2xl text-judicial-navy"><i
+                    class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative hero-section overflow-hidden bg-judicial-navy">
+        <div class="absolute inset-0 bg-gradient-to-r from-judicial-navy via-judicial-navy/60 to-transparent z-10">
+        </div>
+        <div class="absolute inset-0 bg-cover bg-center opacity-70"
+            style="background-image: url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=2070&auto=format&fit=crop');">
+        </div>
+        <div class="container mx-auto px-6 h-full flex items-center relative z-20">
+            <div class="max-w-3xl">
+                <span
+                    class="inline-flex items-center gap-2 bg-judicial-gold text-judicial-navy px-4 py-1 font-black text-[10px] uppercase tracking-widest mb-6 rounded-full">
+                    <i class="fas fa-landmark"></i> The Highest Court of the Land
+                </span>
+                <h2 class="font-serif text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">Supreme Court
+                    <br><span class="text-judicial-gold">of Ghana.</span>
+                </h2>
+                <p
+                    class="text-lg md:text-xl text-gray-200 mb-8 font-medium italic border-l-4 border-judicial-gold pl-6">
+                    The final court of appeal and the guardian of the Constitution, ensuring justice and the rule of law
+                    for every citizen.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#cause-list"
+                        class="bg-judicial-gold text-judicial-navy font-bold px-8 py-4 rounded-lg hover:bg-white transition shadow-lg">View
+                        Cause List</a>
+                    <a href="#judgments"
+                        class="bg-white/10 backdrop-blur border border-white/30 text-white font-bold px-8 py-4 rounded-lg hover:bg-white/20 transition">Recently
+                        Filed Judgments</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Links -->
+    <section class="py-12 bg-gray-50 border-b border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <a href="#"
+                    class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-calendar-check text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Cause List</span>
+                </a>
+                <a href="#"
+                    class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-gavel text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Judgments &
+                        Rulings</span>
+                </a>
+                <a href="#"
+                    class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-book text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Court
+                        Sittings</span>
+                </a>
+                <a href="#"
+                    class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-folder-open text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Practice
+                        Directions</span>
+                </a>
+                <a href="#"
+                    class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-video text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Virtual
+                        Court</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Institutional Overview -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h5 class="text-judicial-gold font-bold uppercase tracking-[0.3em] text-xs mb-4">Institutional
+                        Overview</h5>
+                    <h2 class="font-serif text-4xl md:text-5xl font-black text-judicial-navy leading-tight mb-8">
+                        Upholding the Supremacy of the Constitution.</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="font-bold text-lg text-judicial-navy mb-2">History of the Supreme Court</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">The Supreme Court of Ghana was established
+                                by the 1969 Constitution and has since remained the highest judicial body. It plays a
+                                pivotal role in the democratic evolution of Ghana, delivering landmark decisions that
+                                have shaped the nation's legal landscape.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-judicial-navy mb-2">Mandate and Jurisdiction</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">Under the 1992 Constitution, the Supreme
+                                Court has exclusive original jurisdiction in all matters relating to the enforcement or
+                                interpretation of the Constitution. It also serves as the final appellate court for all
+                                civil and criminal matters.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-judicial-navy mb-2">Role within the Judicial System</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">As the apex court, its decisions are
+                                binding on all other courts. It provides leadership and sets the standard for judicial
+                                excellence across the Republic.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-judicial-navy rounded-[2rem] p-1 overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop"
+                            alt="Supreme Court Chamber"
+                            class="rounded-[1.8rem] opacity-90 transition hover:scale-105 duration-700">
+                    </div>
+                    <div
+                        class="absolute -bottom-8 -left-8 bg-judicial-gold p-8 rounded-2xl shadow-xl max-w-xs hidden md:block">
+                        <p class="text-judicial-navy font-bold text-sm leading-relaxed">"The Constitution of Ghana is
+                            the supreme law of the land and the Court is its ultimate protector."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Composition of the Court -->
+    <section class="py-24 bg-gray-50 bg-pattern">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">Leadership on the
+                    Bench</h5>
+                <h2 class="font-serif text-4xl font-black text-judicial-navy">Composition of the Court</h2>
+                <div class="w-24 h-1 bg-judicial-gold mx-auto mt-6"></div>
+            </div>
+
+            <!-- Chief Justice Card -->
+            <div class="max-w-4xl mx-auto mb-16">
+                <div
+                    class="bg-white rounded-[2rem] overflow-hidden shadow-xl flex flex-col md:flex-row border-b-4 border-judicial-gold">
+                    <div class="md:w-2/5 h-80 md:h-auto bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop"
+                            alt="Chief Justice" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:w-3/5 p-10 flex flex-col justify-center">
+                        <span class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">President
+                            of the Supreme Court</span>
+                        <h3 class="font-serif text-3xl font-black text-judicial-navy mb-4">His Lordship Justice Paul
+                            Baffoe-Bonnie</h3>
+                        <p class="text-sm border-l-4 border-judicial-gold pl-4 text-gray-500 italic mb-6">Chief Justice
+                            of the Republic of Ghana</p>
+                        <p class="text-sm text-gray-500 mb-6">Sworn into office on November 17, 2025, His Lordship
+                            Justice Paul Baffoe-Bonnie brings decades of judicial experience to the apex role, focusing
+                            on administrative efficiency and constitutional integrity.</p>
+                        <div class="flex gap-4">
+                            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Appointed: Nov
+                                2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Justices Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Justice 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm group hover:shadow-md transition-all">
+                    <div class="h-64 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop"
+                            alt="Justice"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-1">Justice Gabriel Pwamang</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mb-4 tracking-tighter">Justice of the
+                            Supreme Court</p>
+                        <p class="text-[10px] text-gray-500 mb-4 line-clamp-3">Justice Gabriel Pwamang joined the apex
+                            court in June 2015.</p>
+                        <div class="text-[9px] font-black text-judicial-gold uppercase tracking-widest">Appointed: June
+                            2015</div>
+                    </div>
+                </div>
+                <!-- Justice 2 -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden shadow-sm group hover:shadow-xl transition-all border-b-2 border-transparent hover:shadow-md">
+                    <div class="h-64 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1972&auto=format&fit=crop"
+                            alt="Justice"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-1">Justice Nene Amegatcher</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mb-4 tracking-tighter">Justice of the
+                            Supreme Court</p>
+                        <p class="text-[10px] text-gray-500 mb-4 line-clamp-3">Appointed to the Supreme Court in 2018,
+                            formerly President of the Ghana Bar Association.</p>
+                        <div class="text-[9px] font-black text-judicial-gold uppercase tracking-widest">Appointed: Oct
+                            2018</div>
+                    </div>
+                </div>
+                <!-- Justice 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm group hover:shadow-md transition-all">
+                    <div class="h-64 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop"
+                            alt="Justice"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-1">Justice Mariama Owusu</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mb-4 tracking-tighter">Justice of the
+                            Supreme Court</p>
+                        <p class="text-[10px] text-gray-500 mb-4 line-clamp-3">Justice Mariama Owusu was appointed to
+                            the Supreme Court in December 2019.</p>
+                        <div class="text-[9px] font-black text-judicial-gold uppercase tracking-widest">Appointed: Dec
+                            2019</div>
+                    </div>
+                </div>
+                <!-- Full Bench Card -->
+                <a href="supreme-court-justices.html"
+                    class="bg-white rounded-2xl overflow-hidden shadow-sm group hover:shadow-md transition-all text-center flex flex-col items-center justify-center p-6 border-dashed border-2 border-gray-200">
+                    <div
+                        class="w-16 h-16 bg-judicial-light rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-users text-2xl text-judicial-navy"></i>
+                    </div>
+                    <h4 class="font-bold text-judicial-navy mb-2">Full Bench</h4>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest px-4">View all Justices of the Supreme
+                        Court</p>
+                    <div
+                        class="mt-4 bg-judicial-navy text-white px-6 py-2 rounded-full text-[10px] font-bold group-hover:bg-judicial-gold transition">
+                        View List</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Court Sittings & Cause List -->
+    <section id="cause-list" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">The Docket</h5>
+                    <h2 class="font-serif text-4xl font-black text-judicial-navy">Weekly Cause List</h2>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <div class="relative">
+                        <select
+                            class="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 pr-10 text-xs font-bold text-judicial-navy focus:ring-1 focus:ring-judicial-gold outline-none">
+                            <option>All Panels</option>
+                            <option>Ordinary Bench</option>
+                            <option>Review Bench</option>
+                        </select>
+                        <i
+                            class="fas fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400"></i>
+                    </div>
+                    <input type="date"
+                        class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-xs font-bold text-judicial-navy focus:ring-1 focus:ring-judicial-gold outline-none">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-judicial-navy text-white text-[10px] font-black uppercase tracking-widest">
+                                <th class="px-6 py-4">Case Number</th>
+                                <th class="px-6 py-4">Parties</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4">Panel</th>
+                                <th class="px-6 py-4">Date & Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-bold text-judicial-navy">J1/02/2026</td>
+                                <td class="px-6 py-4">The Republic vs. Electoral Commission</td>
+                                <td class="px-6 py-4"><span
+                                        class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-[9px] font-black uppercase">Judgment</span>
+                                </td>
+                                <td class="px-6 py-4 text-xs">Full Bench (9)</td>
+                                <td class="px-6 py-4 text-xs font-medium">Jan 12, 2026 | 09:30 AM</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-bold text-judicial-navy">J4/05/2025</td>
+                                <td class="px-6 py-4">John Doe vs. Kwasi Appiah</td>
+                                <td class="px-6 py-4"><span
+                                        class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-[9px] font-black uppercase">Hearing</span>
+                                </td>
+                                <td class="px-6 py-4 text-xs">Ordinary Bench (5)</td>
+                                <td class="px-6 py-4 text-xs font-medium">Jan 14, 2026 | 10:00 AM</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-bold text-judicial-navy">J3/12/2024</td>
+                                <td class="px-6 py-4">Mining Corp vs. EPA</td>
+                                <td class="px-6 py-4"><span
+                                        class="px-3 py-1 bg-amber-100 text-amber-600 rounded-full text-[9px] font-black uppercase">Adjourned</span>
+                                </td>
+                                <td class="px-6 py-4 text-xs">Ordinary Bench (5)</td>
+                                <td class="px-6 py-4 text-xs font-medium">Jan 15, 2026 | 11:30 AM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <a href="#"
+                    class="text-judicial-navy font-black text-[10px] uppercase tracking-widest border-b-2 border-judicial-gold pb-1 hover:text-judicial-gold transition">Download
+                    Full PDF Cause List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Judgments, Rulings & Opinions -->
+    <section id="judgments" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">Legal Precedents
+                </h5>
+                <h2 class="font-serif text-4xl font-black text-judicial-navy">Judgments & Rulings</h2>
+                <div class="w-24 h-1 bg-judicial-gold mx-auto mt-6"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="relative">
+                    <input type="text" placeholder="Search by case title, number or keywords..."
+                        class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-5 text-sm shadow-sm focus:ring-1 focus:ring-judicial-gold outline-none">
+                    <button
+                        class="absolute right-4 top-1/2 -translate-y-1/2 bg-judicial-navy text-white p-3 rounded-xl hover:bg-judicial-gold transition">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-4 mt-6 justify-center">
+                    <button
+                        class="bg-judicial-navy text-white px-4 py-2 rounded-lg font-bold text-[10px] uppercase tracking-wider">All
+                        Types</button>
+                    <button
+                        class="bg-white text-gray-400 px-4 py-2 rounded-lg font-bold text-[10px] uppercase tracking-wider hover:bg-gray-100 transition">Constitutional</button>
+                    <button
+                        class="bg-white text-gray-400 px-4 py-2 rounded-lg font-bold text-[10px] uppercase tracking-wider hover:bg-gray-100 transition">Civil</button>
+                    <button
+                        class="bg-white text-gray-400 px-4 py-2 rounded-lg font-bold text-[10px] uppercase tracking-wider hover:bg-gray-100 transition">Criminal</button>
+                </div>
+            </div>
+
+            <div class="grid gap-6">
+                <!-- Landmark Judgment -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border-l-8 border-judicial-gold group hover:shadow-xl transition-all">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span
+                                    class="bg-judicial-gold text-judicial-navy px-2 py-0.5 rounded-[4px] text-[8px] font-black uppercase">Landmark</span>
+                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">No.
+                                    J1/02/2026</span>
+                            </div>
+                            <h4 class="font-black text-xl text-judicial-navy group-hover:text-judicial-gold transition">
+                                Constitutional Enforcement: The Republic vs. EC</h4>
+                            <p class="text-xs text-gray-500 mt-1">Delivered: Jan 08, 2026 | Coram: Torkornoo
+                                (Presiding), Baffoe-Bonnie, Pwamang, Amegatcher, Lovelace-Johnson</p>
+                        </div>
+                        <a href="#"
+                            class="bg-judicial-light text-judicial-navy px-6 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:bg-judicial-gold transition">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </a>
+                    </div>
+                </div>
+                <!-- Standard Ruling -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">No.
+                                    J4/15/2025</span>
+                            </div>
+                            <h4 class="font-black text-xl text-judicial-navy hover:text-judicial-gold transition">Estate
+                                of Late Kofi Mensah vs. Ama Serwaa</h4>
+                            <p class="text-xs text-gray-500 mt-1">Delivered: Dec 15, 2025 | Coram: Baffoe-Bonnie
+                                (Presiding), Pwamang, Kulendi</p>
+                        </div>
+                        <a href="#"
+                            class="bg-gray-50 text-judicial-navy px-6 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:bg-gray-100 transition">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#"
+                    class="bg-judicial-navy text-white font-bold px-10 py-4 rounded-lg hover:bg-judicial-gold transition shadow-lg inline-block">
+                    Access Judgment Library
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Court & Practice Directions -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Practice Directions Card -->
+                <div class="bg-judicial-navy rounded-[3rem] p-12 text-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-judicial-gold/10 rounded-full -mr-32 -mt-32"></div>
+                    <div class="relative z-10">
+                        <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-4">Guidelines
+                            & Procedures</h5>
+                        <h2 class="font-serif text-3xl font-black mb-6">Practice Directions & Filing Information</h2>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-judicial-gold mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-sm">Rules of Court (Amendment) 2025</p>
+                                    <p class="text-xs text-gray-400">Essential rules governing Supreme Court
+                                        proceedings.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-judicial-gold mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-sm">Filing Procedures</p>
+                                    <p class="text-xs text-gray-400">Step-by-step guide for e-filing documents.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-judicial-gold mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-sm">Downloadable Forms</p>
+                                    <p class="text-xs text-gray-400">Access all necessary court forms for Supreme Court
+                                        cases.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <button
+                            class="bg-judicial-gold text-judicial-navy font-black px-8 py-4 rounded-xl hover:bg-white transition flex items-center gap-2">
+                            <i class="fas fa-download"></i> Resource Center
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Virtual Court Section -->
+                <div
+                    class="bg-gray-50 rounded-[3rem] p-12 border border-gray-100 flex flex-col justify-center relative group">
+                    <div
+                        class="absolute -top-6 -right-6 w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition">
+                        <i class="fas fa-video text-3xl text-judicial-navy"></i>
+                    </div>
+                    <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-4">Remote Access
+                    </h5>
+                    <h2 class="font-serif text-3xl font-black text-judicial-navy mb-6">Virtual Hearing Portal</h2>
+                    <p class="text-gray-500 mb-8 leading-relaxed">The Supreme Court now offers virtual sittings for
+                        specific cases. Access hearings remotely with high-definition video and secure authentication.
+                    </p>
+                    <div class="space-y-4 mb-10 text-sm">
+                        <div class="flex items-center gap-3 text-judicial-navy font-bold">
+                            <i class="fas fa-laptop-code text-judicial-gold"></i> Technical Requirements View
+                        </div>
+                        <div class="flex items-center gap-3 text-judicial-navy font-bold">
+                            <i class="fas fa-shield-halved text-judicial-gold"></i> Securing Your Connection
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button
+                            class="bg-judicial-navy text-white font-black px-8 py-4 rounded-xl hover:bg-judicial-gold transition shadow-lg">Join
+                            Hearing</button>
+                        <button
+                            class="border-2 border-judicial-navy text-judicial-navy font-bold px-8 py-4 rounded-xl hover:bg-judicial-navy hover:text-white transition">Full
+                            Guidelines</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News, Notices & FAQ -->
+    <section class="py-24 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- News & Announcements -->
+                <div class="lg:col-span-2">
+                    <div class="flex justify-between items-end mb-10">
+                        <h2 class="font-serif text-3xl font-black text-judicial-navy">Notices & Announcements</h2>
+                        <a href="#"
+                            class="text-[10px] font-black uppercase tracking-widest text-judicial-gold border-b border-judicial-gold">View
+                            Archive</a>
+                    </div>
+                    <div class="space-y-6">
+                        <article
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition flex gap-6 items-start">
+                            <div
+                                class="bg-judicial-light w-16 h-16 rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[10px] font-black text-judicial-navy">JAN</span>
+                                <span class="text-xl font-black text-judicial-gold leading-none">05</span>
+                            </div>
+                            <div>
+                                <h4
+                                    class="font-bold text-judicial-navy mb-2 hover:text-judicial-gold transition cursor-pointer">
+                                    Extension of Supreme Court Vacation Sittings</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed mb-3">Notice is hereby given that the
+                                    vacation sittings for the current legal year have been extended...</p>
+                                <span class="text-[9px] font-bold text-gray-300 uppercase tracking-widest">Post By:
+                                    Court Registrar</span>
+                            </div>
+                        </article>
+                        <article
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition flex gap-6 items-start">
+                            <div
+                                class="bg-judicial-light w-16 h-16 rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[10px] font-black text-judicial-navy">DEC</span>
+                                <span class="text-xl font-black text-judicial-gold leading-none">20</span>
+                            </div>
+                            <div>
+                                <h4
+                                    class="font-bold text-judicial-navy mb-2 hover:text-judicial-gold transition cursor-pointer">
+                                    New Registry Working Hours for 2026</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed mb-3">Effective Jan 1, 2026, the Supreme
+                                    Court registry will operate from 08:00 AM to 05:00 PM...</p>
+                                <span class="text-[9px] font-bold text-gray-300 uppercase tracking-widest">Office of the
+                                    Registrar</span>
+                            </div>
+                        </article>
+                        <article
+                            class="bg-white/50 p-6 rounded-2xl border border-dashed border-gray-200 opacity-60 flex gap-6 items-start">
+                            <div
+                                class="bg-gray-100 w-16 h-16 rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                                <span class="text-[10px] font-black text-gray-400">NOV</span>
+                                <span class="text-xl font-black text-gray-400 leading-none">15</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-400 mb-2">Annual Registry Audit Notice</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">This notice has expired. Content is
+                                    kept for archival purposes.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- FAQ Section (Accordions) -->
+                <div>
+                    <h2 class="font-serif text-3xl font-black text-judicial-navy mb-10">Public Info & FAQ</h2>
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+                            <button class="w-full p-5 text-left flex justify-between items-center group"
+                                onclick="toggleFaq(1)">
+                                <span class="font-bold text-xs text-judicial-navy">How do I file a case at the Supreme
+                                    Court?</span>
+                                <i id="faq-icon-1"
+                                    class="fas fa-plus text-[10px] text-judicial-gold group-hover:rotate-45 transition"></i>
+                            </button>
+                            <div id="faq-content-1"
+                                class="hidden px-5 pb-5 text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-4">
+                                Most cases are filed through the e-justice portal or at the Supreme Court registry in
+                                Accra. You will need to submit a Writ of Summons and Statement of Case as per the Rules
+                                of Court.
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+                            <button class="w-full p-5 text-left flex justify-between items-center group"
+                                onclick="toggleFaq(2)">
+                                <span class="font-bold text-xs text-judicial-navy">Can I attend court sittings?</span>
+                                <i id="faq-icon-2"
+                                    class="fas fa-plus text-[10px] text-judicial-gold group-hover:rotate-45 transition"></i>
+                            </button>
+                            <div id="faq-content-2"
+                                class="hidden px-5 pb-5 text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-4">
+                                Yes, Supreme Court sittings are generally open to the public unless otherwise ordered by
+                                the presiding panel for security or privacy reasons.
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+                            <button class="w-full p-5 text-left flex justify-between items-center group"
+                                onclick="toggleFaq(3)">
+                                <span class="font-bold text-xs text-judicial-navy">What is a Landmark Judgment?</span>
+                                <i id="faq-icon-3"
+                                    class="fas fa-plus text-[10px] text-judicial-gold group-hover:rotate-45 transition"></i>
+                            </button>
+                            <div id="faq-content-3"
+                                class="hidden px-5 pb-5 text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-4">
+                                A landmark judgment is one that establishes a significant legal principle or changes the
+                                interpretation of existing law, often having a wide-reaching impact on the nation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media & Publications -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-4xl font-black text-judicial-navy">Media & Publications</h2>
+            <div class="w-24 h-1 bg-judicial-gold mx-auto mt-6 mb-16"></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-48 bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1577121024038-d756df98917e?q=80&w=2070&auto=format&fit=crop"
+                            alt="Publication"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-2">Annual Report 2025</h4>
+                        <p class="text-xs text-gray-500 mb-4 line-clamp-2">Comprehensive review of Judicial Service
+                            performance and achievements in the past year.</p>
+                        <a href="#"
+                            class="text-[10px] font-black text-judicial-gold uppercase tracking-widest border-b border-judicial-gold">Download
+                            Report</a>
+                    </div>
+                </article>
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-48 bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1541873676947-96a2b8511243?q=80&w=2032&auto=format&fit=crop"
+                            alt="Speech"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-2">CJ Speech: Launch of Legal Year</h4>
+                        <p class="text-xs text-gray-500 mb-4 line-clamp-2">Transcript and video highlights of the Chief
+                            Justice's address at the Legal Year launch.</p>
+                        <a href="#"
+                            class="text-[10px] font-black text-judicial-gold uppercase tracking-widest border-b border-judicial-gold">Read
+                            Full Transcript</a>
+                    </div>
+                </article>
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-48 bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084&auto=format&fit=crop"
+                            alt="Ceremony"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-judicial-navy mb-2">Swearing-in of New Justices</h4>
+                        <p class="text-xs text-gray-500 mb-4 line-clamp-2">Visual highlights from the ceremonial
+                            proceedings at Jubilee House.</p>
+                        <a href="#"
+                            class="text-[10px] font-black text-judicial-gold uppercase tracking-widest border-b border-judicial-gold">View
+                            Photo Gallery</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Booking Section -->
+    <section class="py-24 bg-judicial-navy text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-4">Educational Visits
+                    & Tours</h5>
+                <h2 class="font-serif text-4xl font-black mb-8">Book a Visit to the Supreme Court</h2>
+                <p class="text-gray-300 mb-12 text-lg leading-relaxed">We welcome students, legal researchers, and civic
+                    groups to experience the majesty of the Supreme Court. Witness history in the making and understand
+                    the heart of Ghanaian justice.</p>
+                <div class="grid md:grid-cols-3 gap-8 mb-16 text-left">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                        <i class="fas fa-graduation-cap text-judicial-gold text-2xl mb-4"></i>
+                        <h4 class="font-bold mb-2">Student Groups</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Tailored educational sessions for schools and
+                            universities.</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                        <i class="fas fa-microphone text-judicial-gold text-2xl mb-4"></i>
+                        <h4 class="font-bold mb-2">Guided Tours</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Walk through the historic chambers and learning
+                            library.</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                        <i class="fas fa-balance-scale text-judicial-gold text-2xl mb-4"></i>
+                        <h4 class="font-bold mb-2">Legal Scholars</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Dedicated sessions for researchers and law
+                            students.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="book-tour.html"
+                        class="bg-judicial-gold text-judicial-navy font-black px-10 py-4 rounded-xl hover:bg-white transition flex items-center gap-2">
+                        <i class="fas fa-calendar-plus"></i> Request Booking
+                    </a>
+                    <a href="book-tour.html#guidelines"
+                        class="border border-white/20 text-white font-bold px-10 py-4 rounded-xl hover:bg-white/10 transition">
+                        Visit Guidelines
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-judicial-navy text-white pt-24 pb-12 border-t-8 border-judicial-gold">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-16 mb-20">
+                <div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center"><i
+                                class="fas fa-balance-scale text-judicial-gold text-xl"></i></div>
+                        <div>
+                            <h6 class="font-serif font-bold text-sm uppercase">Judicial Service</h6>
+                            <p class="text-[9px] font-bold text-judicial-gold tracking-widest uppercase">Ghana</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">The Supreme Court Registry is the primary
+                        point of contact for all filings and administrative inquiries related to the highest court.</p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Judiciary Hub</h4>
+                    <ul class="space-y-4 text-gray-400 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="supreme-court.html" class="hover:text-judicial-gold transition">The Supreme
+                                Court</a></li>
+                        <li><a href="court-of-appeal.html" class="hover:text-judicial-gold transition">Court of
+                                Appeal</a></li>
+                        <li><a href="judicial-council.html" class="hover:text-judicial-gold transition">The Judicial
+                                Council</a></li>
+                        <li><a href="annual-reports.html" class="hover:text-judicial-gold transition">Annual Reports</a>
+                        </li>
+                        <li><a href="adr.html" class="hover:text-judicial-gold transition">Alternative Dispute
+                                Resolution</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Contact Details</h4>
+                    <div class="space-y-6 text-sm">
+                        <div class="flex gap-4">
+                            <i class="fas fa-map-marker-alt text-judicial-gold mt-1"></i>
+                            <div>
+                                <p class="text-white font-bold mb-1">Supreme Court Registry</p>
+                                <p class="text-gray-400 text-xs">Supreme Court Building, P.O. Box 119, Accra - Ghana</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fas fa-clock text-judicial-gold mt-1"></i>
+                            <div>
+                                <p class="text-white font-bold mb-1">Office Hours</p>
+                                <p class="text-gray-400 text-xs">Mon - Fri: 08:00 AM - 05:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Legal Disclaimer</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">The information provided on this page is for
+                        institutional awareness and does not constitute legal advice. All official records are held at
+                        the Supreme Court Registry.</p>
+                </div>
+            </div>
+            <div
+                class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-black uppercase tracking-[0.3em] text-gray-500">
+                <p>&copy; 2026 Judicial Service of Ghana. All Rights Reserved.</p>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Use</a>
+                    <a href="#" class="hover:text-white">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-judicial-navy z-[100] transform translate-x-full transition-transform duration-300 flex flex-col p-10 xl:hidden">
+        <div class="flex justify-between items-center mb-16">
+            <h2 class="text-white font-serif font-bold text-2xl">Menu</h2>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col gap-8 text-2xl text-white font-serif">
+            <a href="index.html" class="hover:text-judicial-gold">Home</a>
+            <a href="supreme-court.html" class="text-judicial-gold">Supreme Court</a>
+            <a href="e-justice-portal.html" class="hover:text-judicial-gold">E-Services</a>
+            <a href="annual-reports.html" class="hover:text-judicial-gold">Resources</a>
+            <a href="news.html" class="hover:text-judicial-gold">News</a>
+            <a href="contact.html" class="hover:text-judicial-gold">Contact</a>
+        </nav>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-45');
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+
+</html>

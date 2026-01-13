@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judicial Service of Ghana | Official Portal</title>
+    <meta name="description"
+        content="The official portal of the Judicial Service of Ghana - delivering justice with integrity, efficiency, and transparency.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        judicial: {
+                            navy: '#1e3a5f',
+                            navyLight: '#2c5282',
+                            gold: '#d4af37',
+                            goldLight: '#f1d279',
+                            light: '#f8fafc',
+                            slate: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .slide-content {
+            opacity: 0;
+            transition: all 0.8s ease;
+            transform: translateY(30px);
+        }
+
+        .active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-slider-container {
+            height: 750px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider-container {
+                height: 600px;
+            }
+        }
+
+        .bg-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100%;
+            width: 800px;
+            background: white;
+            border-top: 4px solid #d4af37;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+        }
+
+        .group:hover .mega-menu {
+            display: grid;
+        }
+
+        /* Custom Thin Yellow Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #f1c40f;
+            /* Judicial Gold */
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #f1c40f transparent;
+        }
+
+        /* Leaflet Map Customizations */
+        #ghanaMapContainer {
+            z-index: 10;
+        }
+
+        .leaflet-container {
+            font-family: inherit;
+        }
+    </style>
+    <!-- Leaflet.js -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="font-sans text-judicial-slate bg-white custom-scrollbar">
+
+    <!-- Top Bar -->
+    <div class="bg-judicial-navy py-2 text-white hidden md:block border-b border-white/10">
+        <div
+            class="container mx-auto px-6 flex justify-between items-center text-[10px] font-bold uppercase tracking-wider">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i class="fas fa-gavel text-judicial-gold"></i> ADR Week: March
+                    15-19</span>
+                <span class="flex items-center gap-2"><i class="fas fa-phone text-judicial-gold"></i> Toll-Free:
+                    0800-100-700</span>
+            </div>
+            <div class="flex gap-6 items-center">
+                <a href="events.html" class="hover:text-judicial-gold text-judicial-gold">Events</a>
+                <a href="lodge-complaint.html" class="hover:text-judicial-gold">Complaints</a>
+                <div class="flex gap-3 ml-4 border-l border-white/20 pl-4">
+                    <i class="fab fa-facebook-f hover:text-judicial-gold cursor-pointer"></i>
+                    <i class="fab fa-twitter hover:text-judicial-gold cursor-pointer"></i>
+                    <i class="fab fa-youtube hover:text-judicial-gold cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Ticker -->
+    <a href="#"
+        class="block bg-judicial-gold/10 py-2 overflow-hidden border-b border-judicial-gold/20 hover:bg-judicial-gold/20 transition-colors cursor-pointer group/ticker">
+        <div class="container mx-auto px-6 flex items-center gap-4">
+            <span
+                class="bg-judicial-gold text-judicial-navy px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded flex-shrink-0 group-hover/ticker:scale-105 transition-transform">Latest</span>
+            <div class="overflow-hidden flex-1">
+                <div class="news-ticker whitespace-nowrap animate-marquee">
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>PROMOTING CIVIC & LEGAL
+                        LITERACY AMONG THE YOUTH</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>E-JUSTICE PORTAL NOW AVAILABLE
+                        IN ALL 16 REGIONS</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>ADR WEEK 2026: EMBRACE
+                        MEDIATION FOR SWIFT JUSTICE</span>
+                    <span class="inline-block mx-8 text-xs text-judicial-navy font-medium"><i
+                            class="fas fa-circle text-[6px] text-judicial-gold mr-2"></i>VIDEO CONFERENCE FACILITY NOW
+                        OPERATIONAL</span>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-judicial-navy rounded-full flex items-center justify-center p-2">
+                    <i class="fas fa-balance-scale text-judicial-gold text-2xl"></i>
+                </div>
+                <div>
+                    <h1
+                        class="font-serif font-black text-xl text-judicial-navy tracking-tighter uppercase leading-none">
+                        Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-judicial-gold uppercase mt-1">Republic of Ghana
+                    </p>
+                </div>
+            </div>
+            <div
+                class="hidden xl:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest text-judicial-navy">
+                <a href="#" class="py-4 border-b-2 border-judicial-gold">HOME</a>
+                <!-- About Us Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">ABOUT US <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">HISTORY</h4>
+                            <a href="history-pre-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">BEFORE
+                                INDEPENDENCE</a>
+                            <a href="history-post-independence.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">AFTER INDEPENDENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">LEADERSHIP</h4>
+                            <a href="chief-justice-profile.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">THE CHIEF JUSTICE</a>
+                            <a href="list-of-chief-justices.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">LIST OF CHIEF
+                                JUSTICES</a>
+                            <a href="judicial-secretaries.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL
+                                SECRETARIES</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">GOVERNANCE</h4>
+                            <a href="mission-statement.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">MISSION STATEMENT</a>
+                            <a href="judicial-council.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">JUDICIAL COUNCIL</a>
+                            <a href="annual-reports.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">ANNUAL REPORT</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Law Courts Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">LAW COURTS <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div
+                        class="absolute hidden group-hover:block bg-white shadow-2xl mt-0 w-56 border-t-4 border-judicial-gold  p-2">
+                        <a href="supreme-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors"><i
+                                class="fas fa-landmark text-judicial-gold mr-2"></i>SUPREME COURT</a>
+                        <a href="court-of-appeal.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-university text-judicial-gold mr-2"></i>COURT OF APPEAL</a>
+                        <a href="high-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-building text-judicial-gold mr-2"></i>HIGH COURT</a>
+                        <a href="circuit-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-balance-scale text-judicial-gold mr-2"></i>CIRCUIT COURT</a>
+                        <a href="district-court.html"
+                            class="block px-4 py-3 hover:bg-gray-50 text-judicial-navy hover:text-judicial-gold transition-colors border-t border-gray-100"><i
+                                class="fas fa-gavel text-judicial-gold mr-2"></i>DISTRICT COURT</a>
+                    </div>
+                </div>
+                <!-- E-Services Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">E-SERVICES <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6" style="width: 500px;">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">ONLINE SERVICES
+                            </h4>
+                            <a href="e-forms.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-file-alt text-judicial-gold mr-2"></i>E-FORMS</a>
+                            <a href="e-judgment.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-gavel text-judicial-gold mr-2"></i>E-JUDGMENT</a>
+                            <a href="e-justice-portal.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-laptop text-judicial-gold mr-2"></i>E-JUSTICE PORTAL</a>
+                            <a href="video-conference.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-video text-judicial-gold mr-2"></i>VIDEO CONFERENCE</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">SUPPORT</h4>
+                            <a href="practice-directions.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-book text-judicial-gold mr-2"></i>PRACTICE DIRECTIONS</a>
+                            <a href="lodge-complaint.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-exclamation-circle text-judicial-gold mr-2"></i>LODGE A COMPLAINT</a>
+                            <a href="faq.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-question-circle text-judicial-gold mr-2"></i>F.A.Q</a>
+                            <a href="support-center.html" class="block py-2 text-gray-600 hover:text-judicial-gold"><i
+                                    class="fas fa-headset text-judicial-gold mr-2"></i>SUPPORT CENTER</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Explore Dropdown -->
+                <div class="group relative py-4 border-b-2 border-transparent">
+                    <button class="flex items-center gap-1 hover:text-judicial-gold transition-colors">EXPLORE <i
+                            class="fas fa-chevron-down text-[8px]"></i></button>
+                    <div class="mega-menu grid-cols-2 gap-6" style="width: 500px;">
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">LEGAL RESOURCES
+                            </h4>
+                            <a href="constitution.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">CONSTITUTION OF
+                                GHANA</a>
+                            <a href="rti-manual.html" class="block py-2 text-gray-600 hover:text-judicial-gold">RTI
+                                MANUAL</a>
+                            <a href="code-of-conduct.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">CODE OF CONDUCT</a>
+                            <a href="election-manual.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">ELECTION MANUAL</a>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-judicial-navy mb-3 border-b border-gray-100 pb-2">COURT
+                                INFORMATION</h4>
+                            <a href="adr.html" class="block py-2 text-gray-600 hover:text-judicial-gold">ADR
+                                (MEDIATION)</a>
+                            <a href="court-codes.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">REGIONAL COURT
+                                CODES</a>
+                            <a href="coverage-area.html"
+                                class="block py-2 text-gray-600 hover:text-judicial-gold">COVERAGE AREA OF
+                                COURTS</a>
+                            <a href="court-emails.html" class="block py-2 text-gray-600 hover:text-judicial-gold">COURT
+                                EMAIL
+                                ADDRESSES</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold transition-colors">NEWS</a>
+                <a href="contact.html"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold transition-colors">CONTACT</a>
+                <a href="video-conference.html"
+                    class="py-4 border-b-2 border-transparent hover:text-judicial-gold flex items-center gap-1 transition-colors"><i
+                        class="fas fa-video"></i> VIRTUAL COURT</a>
+                <a href="e-justice-portal.html"
+                    class="bg-judicial-navy text-white px-5 py-2.5  hover:bg-judicial-gold transition-all shadow-lg text-[10px] items-center flex">E-JUSTICE
+                    PORTAL</a>
+            </div>
+            <button onclick="toggleMenu()" class="xl:hidden text-2xl text-judicial-navy"><i
+                    class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="relative hero-slider-container overflow-hidden bg-black">
+        <div id="slider" class="relative w-full h-full">
+            <!-- Slide 1: Supreme Court -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-100 active" data-index="0">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-judicial-navy via-judicial-navy/60 to-transparent z-10">
+                </div>
+                <div class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('images/hero_justice_1767610739036.png');"></div>
+                <div class="container mx-auto px-6 h-full flex items-center relative z-20">
+                    <div class="max-w-3xl slide-content text-center md:text-left">
+                        <span
+                            class="inline-flex items-center gap-2 bg-judicial-gold text-judicial-navy px-4 py-1 font-black text-[10px] uppercase tracking-widest mb-6 rounded-full"><i
+                                class="fas fa-shield-alt"></i> Executive Leadership</span>
+                        <h2 class="font-serif text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">Guardian of
+                            the <br><span class="text-judicial-gold">Rule of Law.</span></h2>
+                        <p
+                            class="text-lg md:text-xl text-gray-200 mb-8 font-medium italic border-l-4 border-judicial-gold pl-6">
+                            "Our mandate is to ensure justice is delivered without fear or favor, leveraging modern
+                            tools for speed and accuracy."</p>
+                        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                            <button
+                                class="bg-judicial-gold text-judicial-navy font-bold px-8 py-4  hover:bg-white transition shadow-lg">Chief
+                                Justice's Profile</button>
+                            <button
+                                class="bg-white/10 backdrop-blur border border-white/30 text-white font-bold px-8 py-4  hover:bg-white/20 transition">Judicial
+                                Reforms</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2: E-Justice -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-index="1">
+                <div class="absolute inset-0 bg-gradient-to-r from-judicial-navy to-transparent z-10"></div>
+                <div class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('images/hero_ejustice_1767610754501.png');"></div>
+                <div class="container mx-auto px-6 h-full flex items-center relative z-20">
+                    <div class="max-w-3xl slide-content text-center md:text-left">
+                        <span
+                            class="inline-block bg-blue-500 text-white px-4 py-1 font-black text-[10px] uppercase tracking-widest mb-6 rounded-full">E-Government</span>
+                        <h2 class="font-serif text-5xl md:text-7xl font-black text-white leading-tight mb-6">Virtual
+                            Courts, <br><span class="text-blue-400">Real Results.</span></h2>
+                        <p class="text-xl text-gray-200 mb-8 max-w-xl">Eliminating delays through automated case
+                            tracking, e-filing, and digital record keeping across all major court complexes.</p>
+                        <div class="flex gap-4 justify-center md:justify-start">
+                            <button
+                                class="bg-blue-600 text-white font-bold px-8 py-4  hover:bg-blue-700 transition">Access
+                                E-Justice Portal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3: Justice For All -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-index="2">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent z-10"></div>
+                <div class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('images/hero_community_1767610775837.png');"></div>
+                <div class="container mx-auto px-6 h-full flex items-center relative z-20">
+                    <div class="max-w-3xl slide-content text-center md:text-left">
+                        <span
+                            class="inline-block bg-green-600 text-white px-4 py-1 font-black text-[10px] uppercase tracking-widest mb-6 rounded-full">Human
+                            Rights</span>
+                        <h2 class="font-serif text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">Justice for
+                            <span class="text-green-400">Everyone.</span>
+                        </h2>
+                        <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl">The 'Justice for All' program ensures
+                            that even the most vulnerable have access to fair hearing and speedy trial through mobile
+                            court clinics.</p>
+                        <div class="flex gap-4 justify-center md:justify-start">
+                            <button
+                                class="bg-green-600 text-white font-bold px-8 py-4  hover:bg-green-700 transition shadow-lg">Learn
+                                About the Program</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slider Controls -->
+        <div class="absolute bottom-10 right-10 z-30 flex gap-4">
+            <button onclick="prevSlide()"
+                class="w-14 h-14 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-judicial-gold hover:shadow-md hover:text-judicial-navy transition-all"><i
+                    class="fas fa-arrow-left"></i></button>
+            <button onclick="nextSlide()"
+                class="w-14 h-14 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-judicial-gold hover:shadow-md hover:text-judicial-navy transition-all"><i
+                    class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full z-30 flex">
+            <div class="h-1.5 bg-judicial-gold transition-all duration-[5000ms] ease-linear" id="progressBar"
+                style="width: 0%"></div>
+        </div>
+    </section>
+
+    <!-- Quick Services Grid -->
+    <section class="py-12 bg-gray-50 border-b border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="constitution.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-book-open text-xl"></i>
+                    </div>
+                    <span
+                        class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Constitution</span>
+                </a>
+                <a href="e-judgment.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-gavel text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">e-Judgment</span>
+                </a>
+                <a href="e-forms.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-file-alt text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">e-Forms</span>
+                </a>
+                <a href="election-manual.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-vote-yea text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Election
+                        Manual</span>
+                </a>
+                <a href="annual-reports.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">Annual
+                        Report</span>
+                </a>
+                <a href="faq.html"
+                    class="flex flex-col items-center p-6 bg-white  shadow-sm hover:shadow-md transition card-hover text-center">
+                    <div
+                        class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-question-circle text-xl"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-tighter text-judicial-navy">e-Justice
+                        FAQ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Court Hierarchy Bar -->
+    <section class="py-10 bg-judicial-navy text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-8">
+                <a href="supreme-court.html" class="text-center group border-r border-white/10 last:border-0">
+                    <h4 class="text-judicial-gold font-black text-3xl mb-1 group-hover:scale-110 transition">SC</h4>
+                    <p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Supreme Court</p>
+                </a>
+                <a href="court-of-appeal.html" class="text-center group border-r border-white/10">
+                    <h4 class="text-judicial-gold font-black text-3xl mb-1 group-hover:scale-110 transition">CA</h4>
+                    <p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Court of Appeal</p>
+                </a>
+                <a href="high-court.html" class="text-center group border-r border-white/10">
+                    <h4 class="text-judicial-gold font-black text-3xl mb-1 group-hover:scale-110 transition">HC</h4>
+                    <p class="text-[9px] uppercase tracking-widest font-bold opacity-60">High Court</p>
+                </a>
+                <a href="circuit-court.html" class="text-center group border-r border-white/10">
+                    <h4 class="text-judicial-gold font-black text-3xl mb-1 group-hover:scale-110 transition">CC</h4>
+                    <p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Circuit Court</p>
+                </a>
+                <a href="district-court.html" class="text-center group">
+                    <h4 class="text-judicial-gold font-black text-3xl mb-1 group-hover:scale-110 transition">DC</h4>
+                    <p class="text-[9px] uppercase tracking-widest font-bold opacity-60">District Court</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick E-Services -->
+    <section class="-mt-0 py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-white p-6 shadow-xl border-b-4 border-judicial-gold group hover:-translate-y-2 transition flex flex-col items-center md:items-start text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-judicial-light flex items-center justify-center mb-4 group-hover:bg-judicial-gold/20 transition">
+                        <i class="fas fa-file-invoice text-2xl text-judicial-navy group-hover:text-judicial-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-judicial-navy mb-2">e-Filing System</h4>
+                    <p class="text-sm text-gray-500 mb-4">Submit legal documents electronically to any superior court.
+                    </p>
+                    <a href="e-justice-portal.html"
+                        class="text-judicial-gold font-bold text-xs uppercase tracking-wider flex items-center gap-1 hover:gap-2 transition-all">Access
+                        <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div
+                    class="bg-white p-8 shadow-xl border-b-4 border-judicial-gold group hover:-translate-y-2 transition flex flex-col items-center md:items-start text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-judicial-light flex items-center justify-center mb-5 group-hover:bg-judicial-gold/20 transition">
+                        <i class="fas fa-calendar-alt text-2xl text-judicial-navy group-hover:text-judicial-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-judicial-navy mb-2">Daily Cause List</h4>
+                    <p class="text-sm text-gray-500 mb-4">View schedules and court sittings for the current legal week.
+                    </p>
+                    <a href="daily-cause-list.html"
+                        class="text-judicial-gold font-bold text-xs uppercase tracking-wider flex items-center gap-1 hover:gap-2 transition-all">View
+                        <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div
+                    class="bg-white p-8 shadow-xl border-b-4 border-judicial-gold group hover:-translate-y-2 transition flex flex-col items-center md:items-start text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-judicial-light flex items-center justify-center mb-5 group-hover:bg-judicial-gold/20 transition">
+                        <i
+                            class="fas fa-exclamation-triangle text-2xl text-judicial-navy group-hover:text-judicial-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-judicial-navy mb-2">Lodge a Complaint</h4>
+                    <p class="text-sm text-gray-500 mb-4">Report misconduct or lodge a formal complaint with PCSIU.</p>
+                    <a href="lodge-complaint.html"
+                        class="text-judicial-gold font-bold text-xs uppercase tracking-wider flex items-center gap-1 hover:gap-2 transition-all">Submit
+                        <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div
+                    class="bg-white p-8 shadow-xl border-b-4 border-judicial-gold group hover:-translate-y-2 transition flex flex-col items-center md:items-start text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-judicial-light flex items-center justify-center mb-5 group-hover:bg-judicial-gold/20 transition">
+                        <i class="fas fa-video text-2xl text-judicial-navy group-hover:text-judicial-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-judicial-navy mb-2">Video Conference</h4>
+                    <p class="text-sm text-gray-500 mb-4">Access virtual court sessions from any location securely.</p>
+                    <a href="video-conference.html"
+                        class="text-judicial-gold font-bold text-xs uppercase tracking-wider flex items-center gap-1 hover:gap-2 transition-all">Access
+                        <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="bg-judicial-navy py-16 border-y border-white/10">
+        <div class="container mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
+            <div>
+                <div class="text-5xl font-serif font-bold text-judicial-gold mb-2">450+</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-60">Courts Nationwide</p>
+            </div>
+            <div>
+                <div class="text-5xl font-serif font-bold text-judicial-gold mb-2">24k+</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-60">E-Justice Users</p>
+            </div>
+            <div>
+                <div class="text-5xl font-serif font-bold text-judicial-gold mb-2">98%</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-60">Automation Goal</p>
+            </div>
+            <div>
+                <div class="text-5xl font-serif font-bold text-judicial-gold mb-2">16</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-60">Regional Hubs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chief Justice Highlight -->
+    <!-- Chief Justice Highlight -->
+    <section class="py-6 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div
+                class="bg-gradient-to-br from-judicial-navy via-judicial-navy to-judicial-navyLight overflow-hidden shadow-2xl">
+                <div class="grid lg:grid-cols-2 gap-0">
+                    <!-- Image Side -->
+                    <div class="relative h-[400px] lg:h-auto">
+                        <img src="images/chief_justice_paul_baffoe_bonnie.png" alt="Chief Justice Paul Baffoe-Bonnie"
+                            class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-judicial-navy via-transparent to-transparent lg:bg-gradient-to-r">
+                        </div>
+                        <div class="absolute bottom-6 left-6 lg:hidden">
+                            <span
+                                class="bg-judicial-gold text-judicial-navy px-4 py-1 rounded-full text-xs font-black uppercase tracking-wider">Chief
+                                Justice</span>
+                        </div>
+                    </div>
+                    <!-- Content Side -->
+                    <div
+                        class="p-8 lg:p-12 flex flex-col justify-center text-white items-center lg:items-start text-center lg:text-left">
+                        <span
+                            class="hidden lg:inline-block bg-judicial-gold text-judicial-navy px-4 py-1 text-xs font-black uppercase tracking-wider w-fit mb-4">Chief
+                            Justice of the Republic</span>
+                        <h2 class="font-serif text-2xl lg:text-3xl font-black leading-tight mb-3">
+                            His Lordship Justice<br><span class="text-judicial-gold">Paul Baffoe-Bonnie</span>
+                        </h2>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            Sworn into office on November 17, 2025, as the 16th Chief Justice of Ghana. His Lordship
+                            brings decades of judicial experience to the apex role, focusing on administrative
+                            efficiency and constitutional integrity.
+                        </p>
+                        <blockquote class="border-l-4 border-judicial-gold pl-4 mb-6">
+                            <p class="text-base italic text-gray-200 leading-relaxed">"Justice must be accessible,
+                                transparent, and efficient for all citizens of Ghana."</p>
+                        </blockquote>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center">
+                                <div class="text-xl font-black text-judicial-gold">30+</div>
+                                <div class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Years in
+                                    Service</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-black text-judicial-gold">16th</div>
+                                <div class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Chief Justice
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xl font-black text-judicial-gold">2025</div>
+                                <div class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Appointed</div>
+                            </div>
+                        </div>
+                        <a href="chief-justice-profile.html"
+                            class="bg-judicial-gold text-judicial-navy font-bold px-6 py-2 hover:bg-white transition-all shadow-lg w-fit text-sm uppercase tracking-widest">
+                            View Full Profile <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Documents Section -->
+    <section class="py-24 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">Legal Resources
+                </h5>
+                <h2 class="font-serif text-4xl font-black text-judicial-navy">Essential Documents</h2>
+                <div class="w-24 h-1 bg-judicial-gold mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Constitution -->
+                <div
+                    class="bg-white p-8  shadow-sm border border-gray-100 group hover:shadow-xl transition-all text-center md:text-left">
+                    <div
+                        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-between mb-6 gap-4 md:gap-0">
+                        <div
+                            class="w-14 h-14 bg-red-50 text-red-600  flex items-center justify-center text-2xl group-hover:bg-red-600 group-hover:text-white transition-all">
+                            <i class="fas fa-book-bookmark"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">PDF | 2.4MB</span>
+                    </div>
+                    <h4 class="font-bold text-xl text-judicial-navy mb-3">Constitution of Ghana</h4>
+                    <p class="text-sm text-gray-500 mb-6 leading-relaxed">The supreme law of the Republic of Ghana,
+                        providing the framework for our democracy.</p>
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold pb-1 hover:gap-3 transition-all">
+                        Download Document <i class="fas fa-download"></i>
+                    </a>
+                </div>
+                <!-- Code of Conduct -->
+                <div
+                    class="bg-white p-8  shadow-sm border border-gray-100 group hover:shadow-xl transition-all text-center md:text-left">
+                    <div
+                        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-between mb-6 gap-4 md:gap-0">
+                        <div
+                            class="w-14 h-14 bg-blue-50 text-blue-600  flex items-center justify-center text-2xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">PDF | 1.1MB</span>
+                    </div>
+                    <h4 class="font-bold text-xl text-judicial-navy mb-3">Code of Conduct</h4>
+                    <p class="text-sm text-gray-500 mb-6 leading-relaxed">Defining ethical standards and behaviors for
+                        Judges and Judicial Service staff.</p>
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold pb-1 hover:gap-3 transition-all">
+                        Download Document <i class="fas fa-download"></i>
+                    </a>
+                </div>
+                <!-- Practice Directions -->
+                <div
+                    class="bg-white p-8  shadow-sm border border-gray-100 group hover:shadow-xl transition-all text-center md:text-left">
+                    <div
+                        class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-between mb-6 gap-4 md:gap-0">
+                        <div
+                            class="w-14 h-14 bg-green-50 text-green-600  flex items-center justify-center text-2xl group-hover:bg-green-600 group-hover:text-white transition-all">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">PDF | 3.8MB</span>
+                    </div>
+                    <h4 class="font-bold text-xl text-judicial-navy mb-3">Practice Directions</h4>
+                    <p class="text-sm text-gray-500 mb-6 leading-relaxed">Procedural instructions issued by the Chief
+                        Justice for court operations.</p>
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold pb-1 hover:gap-3 transition-all">
+                        Download Document <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#"
+                    class="bg-judicial-navy text-white font-bold px-10 py-4  hover:bg-judicial-gold transition shadow-lg inline-block">
+                    View Document Library
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="py-24 bg-judicial-light">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">The Pulse of
+                        Justice</h5>
+                    <h2 class="font-serif text-4xl font-black text-judicial-navy">Latest News & Events</h2>
+                </div>
+                <a href="#"
+                    class="text-judicial-navy font-bold text-sm flex items-center gap-2 hover:text-judicial-gold transition">View
+                    All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-10">
+                <article class="group bg-white  overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="images/news_legal_year_1767610790741.png" alt="Legal Year Launch"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div
+                            class="absolute top-4 left-4 bg-judicial-gold text-judicial-navy px-3 py-1 font-bold text-xs rounded">
+                            Oct 24, 2025</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-judicial-navy group-hover:text-judicial-gold transition mb-3">
+                            Launch of the 2025/2026 Legal Year</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-4">The Chief Justice announces the theme for
+                            the upcoming legal year, focusing on technology and ethics...</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold">Read
+                            More</a>
+                    </div>
+                </article>
+                <article class="group bg-white  overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="images/news_adr_1767610828701.png" alt="ADR Week"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div
+                            class="absolute top-4 left-4 bg-judicial-gold text-judicial-navy px-3 py-1 font-bold text-xs rounded">
+                            Oct 20, 2025</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-judicial-navy group-hover:text-judicial-gold transition mb-3">
+                            Nationwide ADR Week Commences</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-4">Over 150 courts across Ghana are
+                            participating in the Alternative Dispute Resolution week to clear case backlogs...</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold">Read
+                            More</a>
+                    </div>
+                </article>
+                <article class="group bg-white  overflow-hidden shadow-lg">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="images/news_court_complex_1767610843289.png" alt="New Court Complex"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div
+                            class="absolute top-4 left-4 bg-judicial-gold text-judicial-navy px-3 py-1 font-bold text-xs rounded">
+                            Oct 15, 2025</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-judicial-navy group-hover:text-judicial-gold transition mb-3">
+                            New High Court Complex Commissioned</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-4">The people of Sunyani witness the opening
+                            of a state-of-the-art court facility equipped with solar power...</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-xs uppercase tracking-widest border-b-2 border-judicial-gold">Read
+                            More</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Judicial Digest -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="bg-judicial-light overflow-hidden shadow-2xl flex flex-col lg:flex-row items-stretch">
+                <!-- Brochure Visual Side -->
+                <div
+                    class="lg:w-1/2 relative min-h-[300px] bg-judicial-navy flex items-center justify-center p-8 overflow-hidden">
+                    <div
+                        class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')]">
+                    </div>
+                    <!-- 3D Brochure Placeholder -->
+                    <div
+                        class="relative z-10 w-full max-w-sm transform -rotate-6 hover:rotate-0 transition duration-700">
+                        <div
+                            class="relative aspect-[3/4] bg-white shadow-[20px_20px_50px_rgba(0,0,0,0.5)] border-l-8 border-judicial-gold overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-200"></div>
+                            <div class="absolute top-0 left-0 w-full h-2 bg-judicial-gold"></div>
+                            <div class="p-8 h-full flex flex-col">
+                                <div class="w-12 h-12 bg-judicial-navy flex items-center justify-center mb-6">
+                                    <i class="fas fa-balance-scale text-judicial-gold text-xl"></i>
+                                </div>
+                                <h4
+                                    class="font-serif text-2xl font-black text-judicial-navy leading-tight mb-4 tracking-tighter uppercase">
+                                    Judicial<br>Digest</h4>
+                                <div class="w-10 h-1 bg-judicial-gold mb-6"></div>
+                                <p
+                                    class="text-[10px] font-black uppercase tracking-widest text-judicial-navy/60 mb-auto">
+                                    Official Publication of the Judicial Service of Ghana</p>
+                                <div class="mt-auto">
+                                    <p class="text-[8px] font-bold text-gray-400 uppercase tracking-widest mb-1">Issue
+                                        No. 45</p>
+                                    <p class="text-xs font-black text-judicial-navy uppercase">2025 Edition</p>
+                                </div>
+                            </div>
+                            <!-- Page shadow effect -->
+                            <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/20 to-transparent">
+                            </div>
+                        </div>
+                        <!-- Secondary brochure behind -->
+                        <div
+                            class="absolute top-4 -right-4 -z-10 aspect-[3/4] w-full bg-gray-200  shadow-xl border-l-4 border-judicial-navy/20">
+                        </div>
+                    </div>
+                    <!-- Decorative Elements -->
+                    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-judicial-gold/10 rounded-full blur-3xl"></div>
+                </div>
+                <!-- Content Side -->
+                <div class="lg:w-1/2 p-8 md:p-16 flex flex-col justify-center">
+                    <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-4">Official
+                        Publication</h5>
+                    <h2 class="font-serif text-4xl font-black text-judicial-navy mb-6 leading-tight">The Judicial
+                        Digest<br>Volume 45</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Access scholarly articles, landmark judgments, and
+                        official addresses from the Bench. The Judicial Digest serves as a primary resource for legal
+                        practitioners and students across the continent.</p>
+                    <div class="grid grid-cols-2 gap-6 mb-10 text-sm">
+                        <div class="flex items-center gap-3 font-bold text-judicial-navy"><i
+                                class="fas fa-check-circle text-green-500"></i> Peer Reviewed</div>
+                        <div class="flex items-center gap-3 font-bold text-judicial-navy"><i
+                                class="fas fa-check-circle text-green-500"></i> Case Analyses</div>
+                        <div class="flex items-center gap-3 font-bold text-judicial-navy"><i
+                                class="fas fa-check-circle text-green-500"></i> Open Access</div>
+                        <div class="flex items-center gap-3 font-bold text-judicial-navy"><i
+                                class="fas fa-check-circle text-green-500"></i> Digital PDF</div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button
+                            class="bg-judicial-navy text-white font-bold px-8 py-4  hover:bg-judicial-gold transition shadow-lg flex items-center gap-2">
+                            <i class="fas fa-file-download"></i> Download Latest
+                        </button>
+                        <button
+                            class="border-2 border-judicial-navy text-judicial-navy font-bold px-8 py-4  hover:bg-judicial-navy hover:text-white transition flex items-center gap-2">
+                            <i class="fas fa-archive"></i> Past Editions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Presence (Interactive Map Explorer) -->
+    <section class="py-8 bg-gray-50 bg-pattern relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-6">
+                <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">Find Your Nearest
+                    Court</h5>
+                <h2 class="font-serif text-3xl font-black text-judicial-navy">Our Regional Presence</h2>
+            </div>
+
+            <div class="bg-white shadow-2xl border border-gray-100 overflow-hidden flex flex-col lg:flex-row h-[450px]">
+                <!-- Interactive Sidebar -->
+                <div class="lg:w-1/3 bg-judicial-navy flex flex-col h-full overflow-hidden">
+                    <div class="p-8 border-b border-white/10 flex-shrink-0">
+                        <div class="relative">
+                            <input type="text" id="regionSearch" placeholder="Search Region..."
+                                class="w-full bg-white/10 border border-white/20  px-4 py-3 text-white text-sm focus:ring-1 focus:ring-judicial-gold outline-none placeholder:text-gray-400"
+                                onkeyup="filterRegions()">
+                            <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <!-- Scrollable Region List -->
+                    <div id="regionList" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-2">
+                        <!-- Dynamic Region Buttons -->
+                    </div>
+                </div>
+
+                <!-- Map Interface -->
+                <div class="lg:w-2/3 relative bg-gray-100 flex flex-col h-full overflow-hidden">
+                    <div class="flex-1 relative p-6 flex items-center justify-center">
+                        <div id="ghanaMapContainer"
+                            class="w-full h-full relative transition-all duration-700  overflow-hidden shadow-inner border-4 border-white/50">
+                            <!-- Leaflet Map initialized here -->
+                        </div>
+
+                        <!-- Legend Overlay -->
+                        <div
+                            class="absolute top-6 left-6 bg-white/95 backdrop-blur-md p-4  shadow-2xl border border-gray-100 text-[9px] font-black text-judicial-navy uppercase tracking-widest space-y-2 z-[1000]">
+                            <div class="flex items-center gap-2 font-black">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.5)]">
+                                </div> SC (Supreme)
+                            </div>
+                            <div class="flex items-center gap-2 font-black">
+                                <div class="w-2.5 h-2.5 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.5)]">
+                                </div> CA (Appeal)
+                            </div>
+                            <div class="flex items-center gap-2 font-black">
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-600 shadow-[0_0_8px_rgba(22,163,74,0.5)]">
+                                </div> HC (High)
+                            </div>
+                            <div class="flex items-center gap-2 font-black">
+                                <div
+                                    class="w-2.5 h-2.5 rounded-full bg-purple-600 shadow-[0_0_8px_rgba(147,51,234,0.5)]">
+                                </div> CC (Circuit)
+                            </div>
+                            <div class="flex items-center gap-2 font-black">
+                                <div
+                                    class="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.5)]">
+                                </div> DC (District)
+                            </div>
+                        </div>
+
+                        <!-- Tooltip Overlay -->
+                        <div id="courtTooltip"
+                            class="absolute hidden z-50 bg-judicial-navy text-white px-3 py-2  text-[10px] font-bold shadow-2xl pointer-events-none border-l-4 border-judicial-gold transform -translate-x-1/2 -translate-y-full mb-3 whitespace-nowrap">
+                            <span id="tooltipContent"></span>
+                        </div>
+                    </div>
+
+                    <!-- Selected Region Details Tray (Ultra Compact) -->
+                    <div id="regionTray"
+                        class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-judicial-gold p-2 transform translate-y-full transition-transform duration-500 z-30 flex flex-col gap-1 shadow-[0_-10px_20px_rgba(0,0,0,0.1)]">
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-2">
+                                <h3 id="selectedRegionName" class="text-xs font-black text-judicial-navy uppercase">
+                                    Region</h3>
+                                <span class="text-judicial-gold font-black">|</span>
+                                <p id="selectedRegionStats"
+                                    class="text-[9px] text-gray-500 uppercase tracking-widest font-bold">Stats</p>
+                            </div>
+                            <div class="flex gap-1 items-center">
+                                <button onclick="scrollCourts('left')"
+                                    class="w-6 h-6 flex items-center justify-center bg-gray-50 hover:bg-judicial-gold hover:text-judicial-navy border border-gray-200 transition"><i
+                                        class="fas fa-chevron-left text-[10px]"></i></button>
+                                <button onclick="scrollCourts('right')"
+                                    class="w-6 h-6 flex items-center justify-center bg-gray-50 hover:bg-judicial-gold hover:text-judicial-navy border border-gray-200 transition"><i
+                                        class="fas fa-chevron-right text-[10px]"></i></button>
+                                <button onclick="closeRegionTray()"
+                                    class="w-6 h-6 flex items-center justify-center bg-gray-50 text-gray-400 hover:bg-red-500 hover:text-white border border-gray-200 transition ml-2"><i
+                                        class="fas fa-times text-[10px]"></i></button>
+                            </div>
+                        </div>
+                        <div id="courtLocationsScroll"
+                            class="flex overflow-x-auto gap-2 pb-1 snap-x scroll-smooth custom-scrollbar">
+                            <!-- Court cards injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaints Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div
+                class="bg-judicial-navy rounded-[3rem] p-12 lg:p-20 relative overflow-hidden flex flex-col lg:flex-row items-center gap-12">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-judicial-gold/10 rounded-full -mr-32 -mt-32"></div>
+                <div class="lg:w-2/3 relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <h2 class="font-serif text-4xl text-white font-black mb-6">Zero Tolerance for Malpractice.</h2>
+                    <p class="text-gray-300 text-lg mb-10 max-w-2xl">The Public Complaints and Staff Investigations Unit
+                        (PCSIU) ensures that the highest ethical standards are maintained. Report any concerns directly
+                        to our oversight committee.</p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#"
+                            class="bg-white text-judicial-navy font-black px-8 py-4  flex items-center gap-3 hover:bg-judicial-gold transition"><i
+                                class="fas fa-paper-plane"></i> File a Complaint</a>
+                        <a href="#"
+                            class="bg-white/10 text-white border border-white/20 font-bold px-8 py-4  flex items-center gap-3 hover:bg-white/20 transition"><i
+                                class="fas fa-book"></i> Code of Ethics</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/3 flex justify-center relative z-10">
+                    <div class="w-48 h-48 bg-judicial-gold rounded-full flex items-center justify-center animate-pulse">
+                        <i class="fas fa-hand-paper text-6xl text-judicial-navy"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chief Justice Highlights & Events -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center mb-24">
+                <!-- CJ Highlight (Video Style) -->
+                <div class="lg:w-1/2 relative group">
+                    <div
+                        class="absolute -inset-4 bg-judicial-gold/20 rounded-[2rem] blur-2xl group-hover:bg-judicial-gold/30 transition duration-700">
+                    </div>
+                    <div
+                        class="relative bg-judicial-navy rounded-[2rem] overflow-hidden shadow-2xl aspect-video flex items-center justify-center">
+                        <img src="images/hero_justice_1767610739036.png" alt="Chief Justice Address"
+                            class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-judicial-navy via-transparent to-transparent">
+                        </div>
+
+                        <!-- Video Play Button -->
+                        <button
+                            class="relative z-10 w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition duration-300 group/btn">
+                            <div class="absolute inset-0 bg-white rounded-full animate-ping opacity-20"></div>
+                            <i class="fas fa-play text-judicial-navy text-3xl ml-2"></i>
+                        </button>
+
+                        <div class="absolute bottom-8 left-8 right-8 text-white z-10">
+                            <span
+                                class="bg-judicial-gold text-judicial-navy px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Keynote
+                                Address</span>
+                            <h3 class="text-2xl font-serif font-black leading-tight">Upholding Integrity in the Digital
+                                Era</h3>
+                            <p class="text-sm text-gray-300 mt-2">Latest address by Her Ladyship Justice Gertrude
+                                Torkornoo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-4">Leadership &
+                        Vision</h5>
+                    <h2 class="font-serif text-4xl font-black text-judicial-navy mb-6 leading-tight">Transforming
+                        Justice Through Innovation</h2>
+                    <p
+                        class="text-gray-600 mb-8 leading-relaxed italic text-lg pr-12 border-l-4 border-judicial-gold pl-6">
+                        "Our goal is to build a judicial system that is modern, transparent, and accessible to every
+                        citizen, regardless of their location."</p>
+                    <div class="space-y-6">
+                        <div
+                            class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                            <div class="w-12 h-12 bg-gray-100  flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-microchip text-judicial-navy"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-judicial-navy">E-Justice Expansion</h4>
+                                <p class="text-sm text-gray-500">Scaling digital filing systems to all regional capitals
+                                    by end of 2026.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col md:flex-row gap-4 items-center md:items-start text-center md:text-left">
+                            <div class="w-12 h-12 bg-gray-100  flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-shield text-judicial-navy"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-judicial-navy">Judicial Ethics</h4>
+                                <p class="text-sm text-gray-500">Strengthening the integrity oversight mechanism for all
+                                    judicial staff.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Grid Overlay -->
+            <div class="relative">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h5 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-2">Upcoming
+                            Schedule</h5>
+                        <h2 class="font-serif text-3xl font-black text-judicial-navy">Judicial Calendar & Events</h2>
+                    </div>
+                    <a href="events.html"
+                        class="text-judicial-navy font-bold text-sm flex items-center gap-2 hover:text-judicial-gold transition">View
+                        Full Calendar <i class="fas fa-calendar-alt"></i></a>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Event 1 -->
+                    <div class="bg-gray-50  p-8 border border-gray-100 hover:shadow-md transition-all group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="bg-white w-14 h-14  shadow-sm flex flex-col items-center justify-center">
+                                <span class="text-xs font-black text-judicial-navy">FEB</span>
+                                <span class="text-xl font-black text-judicial-gold leading-none">12</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Public
+                                Lecture</span>
+                        </div>
+                        <h4 class="font-bold text-judicial-navy mb-4 group-hover:text-judicial-gold transition">Civic
+                            Education in Schools</h4>
+                        <p class="text-xs text-gray-500 mb-6">Regional tour focusing on legal literacy for the youth in
+                            Western Region.</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-[10px] uppercase tracking-widest flex items-center gap-2">Details
+                            <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <!-- Event 2 -->
+                    <div class="bg-gray-50  p-8 border border-gray-100 hover:shadow-md transition-all group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="bg-white w-14 h-14  shadow-sm flex flex-col items-center justify-center">
+                                <span class="text-xs font-black text-judicial-navy">MAR</span>
+                                <span class="text-xl font-black text-judicial-gold leading-none">05</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Symposium</span>
+                        </div>
+                        <h4 class="font-bold text-judicial-navy mb-4 group-hover:text-judicial-gold transition">Cyber
+                            Law & Digital Assets</h4>
+                        <p class="text-xs text-gray-500 mb-6">Specialized training for High Court Judges on emerging
+                            technologies.</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-[10px] uppercase tracking-widest flex items-center gap-2">Details
+                            <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <!-- Event 3 -->
+                    <div class="bg-gray-50  p-8 border border-gray-100 hover:shadow-md transition-all group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="bg-white w-14 h-14  shadow-sm flex flex-col items-center justify-center">
+                                <span class="text-xs font-black text-judicial-navy">APR</span>
+                                <span class="text-xl font-black text-judicial-gold leading-none">20</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Annual
+                                Event</span>
+                        </div>
+                        <h4 class="font-bold text-judicial-navy mb-4 group-hover:text-judicial-gold transition">Judicial
+                            Open Day</h4>
+                        <p class="text-xs text-gray-500 mb-6">Opening the Supreme Court doors to the public for guided
+                            tours.</p>
+                        <a href="#"
+                            class="text-judicial-navy font-black text-[10px] uppercase tracking-widest flex items-center gap-2">Details
+                            <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h4 class="text-judicial-gold font-black uppercase tracking-widest text-[10px] mb-12">Institutional Partners
+            </h4>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20">
+                <div class="flex flex-col items-center group cursor-pointer partner-logo">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-3 group-hover:bg-judicial-gold/10 transition-all">
+                        <i class="fas fa-university text-3xl text-gray-400 group-hover:text-judicial-gold"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-tighter text-gray-500">Judicial Training
+                        Inst.</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-pointer partner-logo">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-3 group-hover:bg-red-500/10 transition-all">
+                        <i class="fas fa-scale-balanced text-3xl text-gray-400 group-hover:text-red-600"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-tighter text-gray-500">Ghana Bar Assoc.</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-pointer partner-logo text-center">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-3 group-hover:bg-blue-500/10 transition-all">
+                        <i class="fas fa-landmark-dome text-3xl text-gray-400 group-hover:text-blue-600"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-tighter text-gray-500">General Legal
+                        Council</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-pointer partner-logo">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-3 group-hover:bg-green-500/10 transition-all">
+                        <i class="fas fa-globe text-3xl text-gray-400 group-hover:text-green-600"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-tighter text-gray-500">UNDP Ghana</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-pointer partner-logo">
+                    <div
+                        class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-3 group-hover:bg-blue-800/10 transition-all">
+                        <i class="fas fa-building-columns text-3xl text-gray-400 group-hover:text-blue-800"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase tracking-tighter text-gray-500">World Bank</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Footer Site Map -->
+    <section class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-sm text-center md:text-left">
+                <div>
+                    <h4
+                        class="font-black text-judicial-navy uppercase tracking-widest text-[11px] mb-6 decoration-judicial-gold decoration-2 underline underline-offset-8">
+                        About Us</h4>
+                    <ul class="space-y-3 text-gray-500 font-medium">
+                        <li><a href="history-pre-independence.html" class="hover:text-judicial-gold transition">Our
+                                History</a></li>
+                        <li><a href="supreme-court.html" class="hover:text-judicial-gold transition">Architecture of
+                                justice</a></li>
+                        <li><a href="mission-statement.html" class="hover:text-judicial-gold transition">Mission &
+                                Vision</a></li>
+                        <li><a href="judicial-council.html" class="hover:text-judicial-gold transition">Ethics &
+                                Governance</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">Magistrates Association</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-black text-judicial-navy uppercase tracking-widest text-[11px] mb-6 decoration-judicial-gold decoration-2 underline underline-offset-8">
+                        Law Courts</h4>
+                    <ul class="space-y-3 text-gray-500 font-medium">
+                        <li><a href="supreme-court.html" class="hover:text-judicial-gold transition">Supreme Court</a>
+                        </li>
+                        <li><a href="court-of-appeal.html" class="hover:text-judicial-gold transition">Court of
+                                Appeal</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">High Courts</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">Circuit Courts</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">District Courts</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-black text-judicial-navy uppercase tracking-widest text-[11px] mb-6 decoration-judicial-gold decoration-2 underline underline-offset-8">
+                        E-Services</h4>
+                    <ul class="space-y-3 text-gray-500 font-medium">
+                        <li><a href="#" class="hover:text-judicial-gold transition">E-Justice Portal</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">E-Judgment Search</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">E-Forms Center</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">Lawver Enrollment</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold transition">Cause List Archives</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-black text-judicial-navy uppercase tracking-widest text-[11px] mb-6 decoration-judicial-gold decoration-2 underline underline-offset-8">
+                        Quick Links</h4>
+                    <ul class="space-y-3 text-gray-500 font-medium">
+                        <li><a href="video-conference.html" class="hover:text-judicial-gold transition">Virtual
+                                Court</a></li>
+                        <li><a href="adr.html" class="hover:text-judicial-gold transition">ADR Process</a></li>
+                        <li><a href="rti-manual.html" class="hover:text-judicial-gold transition">Right to
+                                Information</a></li>
+                        <li><a href="support-center.html" class="hover:text-judicial-gold transition">Support Center</a>
+                        </li>
+                        <li><a href="lodge-complaint.html" class="hover:text-judicial-gold transition">Report
+                                Malpractice</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-judicial-navy text-white pt-24 pb-12 border-t-8 border-judicial-gold">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-16 mb-20 text-center md:text-left">
+                <div>
+                    <div class="flex items-center gap-4 mb-8 justify-center md:justify-start">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center"><i
+                                class="fas fa-balance-scale text-judicial-gold text-xl"></i></div>
+                        <div>
+                            <h6 class="font-serif font-bold text-sm uppercase">Judicial Service</h6>
+                            <p class="text-[9px] font-bold text-judicial-gold tracking-widest uppercase">Ghana</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">The Judiciary of Ghana is the third arm of
+                        Government. Its mission is to resolve disputes by the interpretation and application of the law.
+                    </p>
+                    <div class="flex gap-4 justify-center md:justify-start">
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-11 h-11 bg-white/5 rounded-full flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition-all"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-1/2 after:-translate-x-1/2 md:after:left-0 md:after:translate-x-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Judiciary Hub</h4>
+                    <ul class="space-y-4 text-gray-400 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="supreme-court.html" class="hover:text-judicial-gold transition">The Supreme
+                                Court</a></li>
+                        <li><a href="court-of-appeal.html" class="hover:text-judicial-gold transition">Court of
+                                Appeal</a></li>
+                        <li><a href="judicial-council.html" class="hover:text-judicial-gold transition">The Judicial
+                                Council</a></li>
+                        <li><a href="annual-reports.html" class="hover:text-judicial-gold transition">Annual Reports</a>
+                        </li>
+                        <li><a href="adr.html" class="hover:text-judicial-gold transition">Alternative Dispute
+                                Resolution</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-1/2 after:-translate-x-1/2 md:after:left-0 md:after:translate-x-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Citizen Portal</h4>
+                    <ul class="space-y-4 text-gray-400 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="e-justice-portal.html" class="hover:text-judicial-gold transition">E-Justice
+                                Portal</a></li>
+                        <li><a href="daily-cause-list.html" class="hover:text-judicial-gold transition">Daily Cause
+                                Lists</a>
+                        </li>
+                        <li><a href="lodge-complaint.html" class="hover:text-judicial-gold transition">Public
+                                Complaints</a></li>
+                        <li><a href="faq.html" class="hover:text-judicial-gold transition">FAQ</a></li>
+                        <li><a href="e-forms.html" class="hover:text-judicial-gold transition">Forms & Downloads</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4
+                        class="font-bold text-lg mb-8 relative after:content-[''] after:absolute after:bottom-[-8px] after:left-1/2 after:-translate-x-1/2 md:after:left-0 md:after:translate-x-0 after:w-12 after:h-1 after:bg-judicial-gold">
+                        Registry Info</h4>
+                    <div class="space-y-6 text-sm">
+                        <div class="grid grid-cols-2 gap-4 md:grid-cols-1">
+                            <div
+                                class="flex flex-col md:flex-row gap-2 md:gap-4 items-center md:items-start text-center md:text-left justify-center md:justify-start">
+                                <i class="fas fa-map-marker-alt text-judicial-gold mt-1 text-lg"></i>
+                                <div>
+                                    <p class="text-white font-bold mb-1">Headquarters</p>
+                                    <p class="text-gray-400 text-xs leading-tight">Supreme Court Building, P.O. Box 119,
+                                        Accra - Ghana</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col md:flex-row gap-2 md:gap-4 items-center md:items-start text-center md:text-left justify-center md:justify-start">
+                                <i class="fas fa-at text-judicial-gold mt-1 text-lg"></i>
+                                <div>
+                                    <p class="text-white font-bold mb-1">Email Inquiries</p>
+                                    <p class="text-gray-400 text-xs">registrar@jsg.gov.gh</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-white/5">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest font-black mb-3">Newsletter
+                                Signup</p>
+                            <div class="flex justify-center md:justify-start">
+                                <input type="email" placeholder="Your email"
+                                    class="bg-white/10 border-0 rounded-l px-4 py-2 text-xs w-full focus:ring-1 focus:ring-judicial-gold outline-none">
+                                <button
+                                    class="bg-judicial-gold text-judicial-navy px-4 py-2 rounded-r hover:bg-white transition"><i
+                                        class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-black uppercase tracking-[0.3em] text-gray-400">
+                <p>&copy; 2026 Judicial Service of Ghana. All Rights Reserved. <span
+                        class="block md:inline md:ml-1 mt-1 md:mt-0 opacity-70">Powered by Software Unit, JSG ICT</span>
+                </p>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Use</a>
+                    <a href="#" class="hover:text-white">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-judicial-navy z-[100] transform translate-x-full transition-transform duration-300 flex flex-col xl:hidden overflow-y-auto custom-scrollbar">
+        <div class="p-8 flex justify-between items-center border-b border-white/10">
+            <h2 class="text-white font-serif font-bold text-2xl">Menu</h2>
+            <button onclick="toggleMenu()" class="text-white text-3xl"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="flex flex-col p-8 gap-4">
+            <a href="index.html" class="text-white font-bold text-xl py-3 border-b border-white/5">Home</a>
+
+            <div class="border-b border-white/5">
+                <button onclick="toggleMobileSub('mob-about')"
+                    class="w-full text-left text-white font-bold text-xl py-3 flex justify-between items-center group">
+                    The Judiciary <i
+                        class="fas fa-chevron-down text-sm text-judicial-gold transition-transform duration-300"
+                        id="icon-mob-about"></i>
+                </button>
+                <div id="mob-about"
+                    class="hidden flex-col gap-3 pl-4 pb-4 mt-2 border-l-2 border-judicial-gold/30 ml-2">
+                    <a href="history-pre-independence.html"
+                        class="text-gray-300 hover:text-judicial-gold transition">History</a>
+                    <a href="supreme-court.html" class="text-gray-300 hover:text-judicial-gold transition">Structure of
+                        Courts</a>
+                    <a href="judicial-council.html" class="text-gray-300 hover:text-judicial-gold transition">Judicial
+                        Council</a>
+                </div>
+            </div>
+
+            <div class="border-b border-white/5">
+                <button onclick="toggleMobileSub('mob-eservices')"
+                    class="w-full text-left text-white font-bold text-xl py-3 flex justify-between items-center group">
+                    E-Services <i
+                        class="fas fa-chevron-down text-sm text-judicial-gold transition-transform duration-300"
+                        id="icon-mob-eservices"></i>
+                </button>
+                <div id="mob-eservices"
+                    class="hidden flex-col gap-3 pl-4 pb-4 mt-2 border-l-2 border-judicial-gold/30 ml-2">
+                    <a href="e-justice-portal.html" class="text-gray-300 hover:text-judicial-gold transition">E-Justice
+                        Portal</a>
+                    <a href="e-judgment.html" class="text-gray-300 hover:text-judicial-gold transition">E-Judgment
+                        Search</a>
+                    <a href="e-forms.html" class="text-gray-300 hover:text-judicial-gold transition">E-Forms Center</a>
+                    <a href="daily-cause-list.html" class="text-gray-300 hover:text-judicial-gold transition">Daily
+                        Cause List</a>
+                </div>
+            </div>
+
+            <div class="border-b border-white/5">
+                <button onclick="toggleMobileSub('mob-resources')"
+                    class="w-full text-left text-white font-bold text-xl py-3 flex justify-between items-center group">
+                    Resources <i
+                        class="fas fa-chevron-down text-sm text-judicial-gold transition-transform duration-300"
+                        id="icon-mob-resources"></i>
+                </button>
+                <div id="mob-resources"
+                    class="hidden flex-col gap-3 pl-4 pb-4 mt-2 border-l-2 border-judicial-gold/30 ml-2">
+                    <a href="constitution.html"
+                        class="text-gray-300 hover:text-judicial-gold transition">Constitution</a>
+                    <a href="rti-manual.html" class="text-gray-300 hover:text-judicial-gold transition">RTI Manual</a>
+                    <a href="election-manual.html" class="text-gray-300 hover:text-judicial-gold transition">Election
+                        Manual</a>
+                    <a href="annual-reports.html" class="text-gray-300 hover:text-judicial-gold transition">Annual
+                        Reports</a>
+                </div>
+            </div>
+
+            <a href="news.html" class="text-white font-bold text-xl py-3 border-b border-white/5">News</a>
+            <a href="contact.html" class="text-white font-bold text-xl py-3 border-b border-white/5">Contact</a>
+
+            <div class="mt-8 pt-8 border-t border-white/10 flex flex-col gap-6">
+                <a href="events.html"
+                    class="flex items-center gap-4 text-judicial-gold font-bold text-lg bg-white/5 p-4 rounded hover:bg-white/10 transition"><i
+                        class="fas fa-calendar-alt"></i> Events Calendar</a>
+                <a href="lodge-complaint.html"
+                    class="flex items-center gap-4 text-white font-bold text-lg bg-white/5 p-4 rounded hover:bg-white/10 transition"><i
+                        class="fas fa-exclamation-circle text-judicial-gold"></i> Lodge Complaint</a>
+                <div class="flex gap-8 justify-center mt-2">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition"><i
+                            class="fab fa-twitter"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-judicial-gold hover:text-judicial-navy transition"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <script>
+        function toggleMobileSub(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            el.classList.toggle('hidden');
+            el.classList.toggle('flex');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideInterval = 5000;
+
+        function updateSlider() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active', 'opacity-100');
+                    slide.classList.remove('opacity-0');
+                } else {
+                    slide.classList.remove('active', 'opacity-100');
+                    slide.classList.add('opacity-0');
+                }
+            });
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+            setTimeout(() => {
+                progressBar.style.transition = `width ${slideInterval}ms linear`;
+                progressBar.style.width = '100%';
+            }, 50);
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        const autoPlay = setInterval(nextSlide, slideInterval);
+        window.onload = () => { updateSlider(); };
+
+
+        // Interactive Map Explorer Data (Real Coordinates)
+        const regionsData = [
+            {
+                id: 'accra', name: 'Greater Accra', lat: 5.6037, lng: -0.1870, zoom: 11, courts: [
+                    { name: 'Supreme Court', type: 'SC', lat: 5.5447, lng: -0.2012 },
+                    { name: 'Court of Appeal', type: 'CA', lat: 5.5450, lng: -0.2020 },
+                    { name: 'Human Rights Court 1', type: 'HC', lat: 5.5500, lng: -0.1980 },
+                    { name: 'Circuit Court 4', type: 'CC', lat: 5.5550, lng: -0.1950 }
+                ]
+            },
+            {
+                id: 'ashanti', name: 'Ashanti Region', lat: 6.7000, lng: -1.5000, zoom: 10, courts: [
+                    { name: 'Kumasi High Court', type: 'HC', lat: 6.6885, lng: -1.6244 },
+                    { name: 'Circuit Court 1', type: 'CC', lat: 6.6900, lng: -1.6100 },
+                    { name: 'District Court B', type: 'DC', lat: 6.6850, lng: -1.6300 }
+                ]
+            },
+            {
+                id: 'western', name: 'Western Region', lat: 5.5000, lng: -2.0000, zoom: 9, courts: [
+                    { name: 'Sekondi High Court', type: 'HC', lat: 4.9400, lng: -1.7600 },
+                    { name: 'Takoradi District Court', type: 'DC', lat: 4.8900, lng: -1.7500 }
+                ]
+            },
+            {
+                id: 'northern', name: 'Northern Region', lat: 9.4007, lng: -0.8393, zoom: 9, courts: [
+                    { name: 'Tamale High Court', type: 'HC', lat: 9.4075, lng: -0.8500 },
+                    { name: 'Tamale Circuit Court', type: 'CC', lat: 9.4100, lng: -0.8400 }
+                ]
+            },
+            {
+                id: 'volta', name: 'Volta Region', lat: 6.5000, lng: 0.5000, zoom: 9, courts: [
+                    { name: 'Ho High Court', type: 'HC', lat: 6.6111, lng: 0.4703 },
+                    { name: 'Hohoe District Court', type: 'DC', lat: 7.1517, lng: 0.4736 }
+                ]
+            },
+            {
+                id: 'central', name: 'Central Region', lat: 5.4000, lng: -1.2000, zoom: 10, courts: [
+                    { name: 'Cape Coast High Court', type: 'HC', lat: 5.1053, lng: -1.2464 }
+                ]
+            },
+            {
+                id: 'eastern', name: 'Eastern Region', lat: 6.2000, lng: -0.3000, zoom: 10, courts: [
+                    { name: 'Koforidua High Court', type: 'HC', lat: 6.0944, lng: -0.2592 }
+                ]
+            },
+            {
+                id: 'uw', name: 'Upper West', lat: 10.5000, lng: -2.5000, zoom: 9, courts: [
+                    { name: 'Wa High Court', type: 'HC', lat: 10.0607, lng: -2.5019 }
+                ]
+            },
+            {
+                id: 'ue', name: 'Upper East', lat: 10.8000, lng: -0.8000, zoom: 9, courts: [
+                    { name: 'Bolgatanga High Court', type: 'HC', lat: 10.7856, lng: -0.8514 }
+                ]
+            },
+            {
+                id: 'bono', name: 'Bono Region', lat: 7.5000, lng: -2.5000, zoom: 9, courts: [
+                    { name: 'Sunyani High Court', type: 'HC', lat: 7.3349, lng: -2.3123 }
+                ]
+            },
+            {
+                id: 'bonoeast', name: 'Bono East', lat: 7.8000, lng: -1.0000, zoom: 9, courts: [
+                    { name: 'Techiman High Court', type: 'HC', lat: 7.5850, lng: -1.9392 }
+                ]
+            },
+            {
+                id: 'ahafo', name: 'Ahafo Region', lat: 7.0000, lng: -2.5000, zoom: 9, courts: [
+                    { name: 'Goaso High Court', type: 'HC', lat: 6.8041, lng: -2.5195 }
+                ]
+            },
+            {
+                id: 'savannah', name: 'Savannah Region', lat: 9.2000, lng: -1.8000, zoom: 9, courts: [
+                    { name: 'Damongo High Court', type: 'HC', lat: 9.0833, lng: -1.8167 }
+                ]
+            },
+            {
+                id: 'ne', name: 'North East', lat: 10.3000, lng: -0.2000, zoom: 9, courts: [
+                    { name: 'Nalerigu District Court', type: 'DC', lat: 10.5283, lng: -0.3667 }
+                ]
+            },
+            {
+                id: 'oti', name: 'Oti Region', lat: 7.8000, lng: 0.5000, zoom: 9, courts: [
+                    { name: 'Dambai High Court', type: 'HC', lat: 8.0667, lng: 0.1833 }
+                ]
+            },
+            {
+                id: 'wn', name: 'Western North', lat: 6.2000, lng: -2.8000, zoom: 9, courts: [
+                    { name: 'Wiawso High Court', type: 'HC', lat: 6.1622, lng: -2.4850 }
+                ]
+            }
+        ];
+
+        let map;
+        let markersLayer = L.layerGroup();
+
+        function initMapExplorer() {
+            // Initialize Leaflet Map
+            map = L.map('ghanaMapContainer', {
+                scrollWheelZoom: false,
+                attributionControl: false,
+                zoomControl: false
+            }).setView([7.9465, -1.0232], 7); // Center of Ghana
+
+            // Add clean Light Map Tiles
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                subdomains: 'abcd',
+                maxZoom: 20
+            }).addTo(map);
+
+            markersLayer.addTo(map);
+            L.control.zoom({ position: 'topright' }).addTo(map);
+
+            renderRegionList();
+        }
+
+        function renderRegionList() {
+            const list = document.getElementById('regionList');
+            list.innerHTML = regionsData.map(region => `
+                <button id="btn-${region.id}" onclick="selectRegion('${region.id}')" 
+                        class="w-full text-left p-4  bg-white/5 border border-transparent text-white/80 flex justify-between items-center group hover:bg-judicial-gold hover:text-judicial-navy transition-all region-btn">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-inherit">${region.name}</span>
+                        <span class="text-[9px] opacity-60 uppercase tracking-tighter">${region.courts.length} Judicial Facilities</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            `).join('');
+        }
+
+        function selectRegion(regionId) {
+            // UI States
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                btn.classList.remove('bg-judicial-gold', 'text-judicial-navy');
+                btn.classList.add('bg-white/5', 'text-white/80');
+            });
+            const activeBtn = document.getElementById(`btn-${regionId}`);
+            activeBtn.classList.add('bg-judicial-gold', 'text-judicial-navy');
+            activeBtn.classList.remove('bg-white/5', 'text-white/80');
+
+            // Find Data
+            const region = regionsData.find(r => r.id === regionId);
+
+            // Map Transition
+            map.flyTo([region.lat, region.lng], region.zoom, {
+                duration: 1.5
+            });
+
+            // Clear & Plot Markers
+            markersLayer.clearLayers();
+            region.courts.forEach((court, i) => {
+                const colors = { SC: '#dc2626', CA: '#2563eb', HC: '#16a34a', CC: '#9333ea', DC: '#f97316' };
+
+                // Custom Leaflet Marker Icon (Circle)
+                const customIcon = L.divIcon({
+                    className: 'custom-court-marker',
+                    html: `<div class="w-4 h-4 rounded-full border-2 border-white shadow-lg animate-bounce" style="background-color: ${colors[court.type]}; animation-delay: ${i * 0.1}s; animation-iteration-count: 1;"></div>`,
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                });
+
+                L.marker([court.lat, court.lng], { icon: customIcon })
+                    .bindTooltip(`${court.name} (${court.type})`, {
+                        permanent: false,
+                        direction: 'top',
+                        className: 'leaflet-court-tooltip bg-judicial-navy text-white px-3 py-1  text-[10px] font-bold border-0 shadow-xl'
+                    })
+                    .addTo(markersLayer);
+            });
+
+            // Tray Update
+            const tray = document.getElementById('regionTray');
+            tray.classList.remove('translate-y-full');
+            tray.classList.remove('hidden');
+            document.getElementById('selectedRegionName').innerText = region.name;
+            document.getElementById('selectedRegionStats').innerText = `${region.courts.length} Courts`;
+            // Removed regionBadge reference as it's not in new layout
+
+            const scrollContainer = document.getElementById('courtLocationsScroll');
+            scrollContainer.innerHTML = region.courts.map(court => `
+                <div class="min-w-[160px] p-2 bg-gray-50 border-l-2 border-judicial-navy hover:bg-white hover:shadow-sm transition cursor-default group snap-start">
+                    <h5 class="text-[9px] font-black text-judicial-navy uppercase mb-0.5 truncate group-hover:text-judicial-gold transition">${court.name}</h5>
+                    <div class="flex items-center gap-1">
+                        <span class="text-[8px] font-black bg-judicial-gold text-judicial-navy px-1">${court.type}</span>
+                        <span class="text-[8px] font-bold text-gray-400">GHANA JUDICIARY</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function closeRegionTray() {
+            document.getElementById('regionTray').classList.add('translate-y-full');
+            // document.getElementById('regionBadge').classList.add('hidden'); // Removed element
+            map.flyTo([7.9465, -1.0232], 7, { duration: 1.5 });
+            markersLayer.clearLayers();
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                btn.classList.remove('bg-judicial-gold', 'text-judicial-navy');
+                btn.classList.add('bg-white/5', 'text-white/80');
+            });
+        }
+
+        function filterRegions() {
+            const query = document.getElementById('regionSearch').value.toLowerCase();
+            const buttons = document.querySelectorAll('.region-btn');
+            buttons.forEach(btn => {
+                const name = btn.querySelector('span').innerText.toLowerCase();
+                btn.style.display = name.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function scrollCourts(direction) {
+            const container = document.getElementById('courtLocationsScroll');
+            const scrollAmount = 220; // card width + gap
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initMapExplorer);
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+
+</html>

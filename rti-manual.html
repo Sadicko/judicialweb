@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTI Manual | Judicial Service of Ghana</title>
+    <meta name="description" content="Right to Information Manual - Access information held by the Judicial Service.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet">
+    <script>tailwind.config = { theme: { extend: { colors: { judicial: { navy: '#1e3a5f', gold: '#d4af37', light: '#f8fafc' } }, fontFamily: { sans: ['Inter'], serif: ['Playfair Display'] } } } }</script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px)
+        }
+
+        .hero-mini {
+            height: 350px
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white">
+    <!-- Top Bar -->
+    <div class="bg-judicial-navy py-2 text-white hidden md:block">
+        <div class="container mx-auto px-6 flex justify-between text-[10px] font-bold uppercase tracking-wider"><span
+                class="flex items-center gap-2"><i class="fas fa-phone text-judicial-gold"></i> Toll-Free:
+                0800-100-700</span>
+            <a href="events.html" class="hover:text-judicial-gold text-judicial-gold">Events</a>
+            <a href="lodge-complaint.html" class="hover:text-judicial-gold">Complaints</a>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-judicial-navy rounded-full flex items-center justify-center"><i
+                        class="fas fa-balance-scale text-judicial-gold text-2xl"></i></div>
+                <div>
+                    <h1 class="font-serif font-black text-xl text-judicial-navy uppercase">Judicial Service</h1>
+                    <p class="text-[9px] font-bold tracking-[0.3em] text-judicial-gold uppercase">Republic of Ghana</p>
+                </div>
+            </a>
+            <div class="hidden xl:flex items-center gap-6 font-bold text-[10px] uppercase tracking-widest">
+                <a href="index.html" class="hover:text-judicial-gold">HOME</a>
+                <a href="supreme-court.html" class="hover:text-judicial-gold">LAW COURTS</a>
+                <a href="e-justice-portal.html" class="hover:text-judicial-gold">E-SERVICES</a>
+                <a href="constitution.html" class="hover:text-judicial-gold">EXPLORE</a>
+                <a href="news.html" class="hover:text-judicial-gold">NEWS</a>
+                <a href="contact.html" class="hover:text-judicial-gold">CONTACT</a>
+                <a href="e-justice-portal.html"
+                    class="bg-judicial-navy text-white px-5 py-2.5 rounded-md hover:bg-judicial-gold">E-JUSTICE
+                    PORTAL</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero -->
+    <section class="relative hero-mini bg-judicial-navy">
+        <div class="absolute inset-0 bg-gradient-to-b from-judicial-navy/80 to-judicial-navy z-10"></div>
+        <div class="container mx-auto px-6 h-full flex flex-col justify-center relative z-20">
+            <nav class="flex mb-4 text-[10px] font-bold uppercase text-gray-400"><a href="index.html"
+                    class="hover:text-judicial-gold">Home</a><span class="mx-2">/</span><span
+                    class="text-judicial-gold">RTI Manual</span></nav>
+            <span
+                class="inline-flex items-center gap-2 bg-judicial-gold text-judicial-navy px-4 py-1 font-black text-[10px] uppercase mb-4 rounded-full w-fit"><i
+                    class="fas fa-info-circle"></i> Right to Information</span>
+            <h1 class="font-serif text-5xl font-black text-white">RTI Manual</h1>
+            <p class="text-lg text-gray-300 mt-4 max-w-2xl">Your right to access information held by the Judicial
+                Service of Ghana.</p>
+        </div>
+    </section>
+    <!-- Content -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20">
+            <div>
+                <h2 class="font-serif text-3xl font-black text-judicial-navy mb-8">About Right to Information</h2>
+                <div class="prose text-gray-600 space-y-6">
+                    <p>The Right to Information Act, 2019 (Act 989) gives every person the right to information held by
+                        public institutions. The Judicial Service is committed to transparency.</p>
+                    <h3 class="font-black text-judicial-navy text-xl mt-8">How to Request Information</h3>
+                    <ol class="list-decimal pl-6 space-y-2">
+                        <li>Complete an RTI Request Form</li>
+                        <li>Submit to the RTI Officer</li>
+                        <li>Pay prescribed fee (if applicable)</li>
+                        <li>Receive acknowledgment within 7 days</li>
+                        <li>Information provided within 14 days</li>
+                    </ol>
+                    <h3 class="font-black text-judicial-navy text-xl mt-8">Information Available</h3>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Court schedules and cause lists</li>
+                        <li>Judgments and rulings</li>
+                        <li>Administrative policies</li>
+                        <li>Annual reports</li>
+                        <li>Fee schedules</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-8">
+                <div class="bg-judicial-light p-10 rounded-2xl">
+                    <h4 class="font-black text-judicial-navy text-xl mb-6">RTI Contact</h4>
+                    <p class="text-gray-600"><strong>RTI Officer</strong><br>Email: rti@jsg.gov.gh<br>Phone: +233 302
+                        664 291</p>
+                </div>
+                <div class="bg-judicial-navy p-8 rounded-2xl text-white">
+                    <h4 class="font-bold text-lg mb-4">Download Forms</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-judicial-gold"><i
+                                    class="fas fa-file-pdf text-judicial-gold mr-2"></i>RTI Request Form</a></li>
+                        <li><a href="#" class="hover:text-judicial-gold"><i
+                                    class="fas fa-file-pdf text-judicial-gold mr-2"></i>RTI Appeal Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-judicial-navy text-white pt-16 pb-8 border-t-8 border-judicial-gold">
+        <div class="container mx-auto px-6 text-center text-[9px] uppercase tracking-[0.3em] text-gray-500">&copy; 2026
+            Judicial Service of Ghana. All Rights Reserved.</div>
+    </footer>
+</body>
+
+</html>
